@@ -14,16 +14,16 @@ export const getStaticPaths = (async () => {
   const years = new Date().getFullYear() - Math.min(...projects.map((p) => yearOf(projectStart(p)))) + 1
 
   const cards: Record<string, Card> = {
-    home: { type: 'home', lead: `Software engineer. In ${years} years I've built ${projects.length} products, ${live} still alive. I write down what they teach me.`, marks },
-    log: { type: 'section', title: 'Log', description: 'What I shipped, sold, shut down and learned. Short, dated and honest.', marks },
-    writing: { type: 'section', title: 'Writing', description: 'What side projects and community building taught me about software.', items: posts.map((p) => p.data.title) },
+    home: { type: 'home', cta: 'Explore the projects →', lead: `Software engineer. In ${years} years I've built ${projects.length} products, ${live} still alive. I write down what they teach me.`, marks },
+    log: { type: 'section', cta: 'Read the log →', title: 'Log', description: 'What I shipped, sold, shut down and learned. Short, dated and honest.', marks },
+    writing: { type: 'section', cta: 'Read the essays →', title: 'Writing', description: 'What side projects and community building taught me about software.', items: posts.map((p) => p.data.title) },
   }
   for (const p of projects) {
     const s = STATUS[p.data.status]
-    cards[`projects/${p.id}`] = { type: 'page', pill: { label: s.en, group: s.group }, kicker: projectYears(p, 'en'), title: p.data.name, description: p.data.description, foot: p.data.stack }
+    cards[`projects/${p.id}`] = { type: 'page', cta: 'See the project →', pill: { label: s.en, group: s.group }, kicker: projectYears(p, 'en'), title: p.data.name, description: p.data.description, foot: p.data.stack }
   }
   for (const p of posts) {
-    cards[`writing/${p.id}`] = { type: 'page', kicker: `${p.data.category} · ${fmtDate(p.data.date, 'en')}`, title: p.data.title, description: p.data.description }
+    cards[`writing/${p.id}`] = { type: 'page', cta: 'Read the post →', kicker: `${p.data.category} · ${fmtDate(p.data.date, 'en')}`, title: p.data.title, description: p.data.description }
   }
 
   return Object.entries(cards).map(([slug, card]) => ({ params: { slug }, props: { card } }))

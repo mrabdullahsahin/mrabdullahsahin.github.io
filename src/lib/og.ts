@@ -74,25 +74,33 @@ function strip(marks: StripMark[], y: number) {
   )
 }
 
-export type Card =
+type Base =
   | { type: 'home'; lead: string; marks: StripMark[] }
   | { type: 'section'; title: string; description: string; marks?: StripMark[]; items?: string[] }
   | { type: 'page'; kicker: string; pill?: { label: string; group: keyof typeof PILL }; title: string; description: string; foot?: string }
 
+export type Card = Base & { cta: string }
+
+/** Call-to-action button, bottom left. */
+function button(label: string) {
+  const w = Math.round(em(label) * 26 * 1.06) + 64
+  return `<rect x="${X}" y="528" width="${w}" height="60" rx="30" fill="${C.ink}"/>` + txt(X + w / 2, 567, label, 26, C.bg, 700, 'text-anchor="middle"')
+}
+
 function body(card: Card) {
   if (card.type === 'home') {
     const t = fit(card.lead, [58, 52, 46], 3)
-    return block(232, t.lines, t.size, 1.28, C.ink, 500, 'letter-spacing="-0.6"') + strip(card.marks, 530)
+    return block(232, t.lines, t.size, 1.28, C.ink, 500, 'letter-spacing="-0.6"') + strip(card.marks, 466)
   }
   if (card.type === 'section') {
     const d = wrap(card.description, 32, INNER, 2)
     return (
       txt(X, 258, card.title, 96, C.ink, 700, 'letter-spacing="-2.5"') +
       block(322, d, 32, 1.4, C.soft) +
-      (card.marks ? strip(card.marks, 530) : '') +
+      (card.marks ? strip(card.marks, 466) : '') +
       (card.items ?? [])
         .slice(0, 2)
-        .map((it, i) => `<rect x="${X}" y="${426 + i * 68}" width="${INNER}" height="1" fill="${C.line2}"/>` + txt(X, 470 + i * 68, wrap(it, 28, INNER, 1)[0], 28, C.ink, 700))
+        .map((it, i) => `<rect x="${X}" y="${398 + i * 60}" width="${INNER}" height="1" fill="${C.line2}"/>` + txt(X, 440 + i * 60, wrap(it, 28, INNER, 1)[0], 28, C.ink, 700))
         .join('')
     )
   }
@@ -109,12 +117,12 @@ function body(card: Card) {
   head += txt(kx, top + 30, card.kicker, 24, C.muted)
   const titleY = top + 56 + t.size
   const descY = titleY + (t.lines.length - 1) * t.size * 1.12 + 62
-  const room = Math.floor(((card.foot ? 520 : 580) - descY) / 45) + 1
+  const room = Math.floor((500 - descY) / 45) + 1
   return (
     head +
     block(titleY, t.lines, t.size, 1.12, C.ink, 700, 'letter-spacing="-1.8"') +
     (room > 0 ? block(descY, wrap(card.description, 32, INNER, Math.min(room, 3)), 32, 1.4, C.soft) : '') +
-    (card.foot ? `<rect x="${X}" y="548" width="${INNER}" height="1" fill="${C.line}"/>` + txt(X, 592, wrap(card.foot, 22, INNER, 1)[0], 22, C.muted) : '')
+    (card.foot ? txt(W - X, 566, wrap(card.foot, 22, 640, 1)[0], 22, C.muted, 400, 'text-anchor="end"') : '')
   )
 }
 
@@ -129,6 +137,7 @@ export async function renderCard(card: Card) {
     txt(W - X, 90, 'abdullahsahin.org', 24, C.muted, 400, 'text-anchor="end"') +
     `<rect x="${X}" y="124" width="${INNER}" height="1.5" fill="${C.ink}"/>` +
     body(card) +
+    button(card.cta) +
     `</svg>`
   return sharp(Buffer.from(svg))
     .composite([{ input: await loadLogo(), left: X, top: 47 }])
