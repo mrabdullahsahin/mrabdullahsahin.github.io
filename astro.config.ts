@@ -3,6 +3,7 @@ import { unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import rehypeExternalLinks from 'rehype-external-links'
+import rehypeUtm from './src/lib/rehype-utm'
 
 export default defineConfig({
   site: 'https://abdullahsahin.org',
@@ -15,7 +16,9 @@ export default defineConfig({
   markdown: {
     processor: unified({
       rehypePlugins: [
-        [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
+        // no 'noreferrer': the target site should see that the visit came from here
+        [rehypeExternalLinks, { target: '_blank', rel: ['noopener'] }],
+        rehypeUtm,
       ],
     }),
   },

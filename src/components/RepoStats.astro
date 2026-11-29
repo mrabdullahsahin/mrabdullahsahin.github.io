@@ -1,9 +1,10 @@
 ---
 import { MONTHS, MONTHS_SHORT, WEEKDAYS, fmtDate, fmtNum, githubData } from '../lib/site'
+import { withUtm } from '../lib/utm'
 import T from './T.astro'
 
-interface Props { repo: string; stats: any }
-const { repo, stats: g } = Astro.props
+interface Props { repo: string; stats: any; slug: string }
+const { repo, stats: g, slug } = Astro.props
 const d = (iso: string) => iso.slice(0, 10)
 const y0 = Number(g.first.slice(0, 4)), y1 = Number(g.last.slice(0, 4))
 const mx = Math.max(1, ...(Object.values(g.months) as number[]))
@@ -39,7 +40,7 @@ const tiles = [
 <section aria-labelledby="code-title">
   <div class="sec-head" style="margin:56px 0 0">
     <T as="h2" id="code-title" tr="Kod geçmişi" en="Code history" style="margin:0" />
-    <span class="small muted"><a href={g.url}>{repo}</a> · <T tr={`${generated} itibarıyla`} en={`as of ${generatedEn}`} /></span>
+    <span class="small muted"><a href={withUtm(g.url, 'projects', slug)}>{repo}</a> · <T tr={`${generated} itibarıyla`} en={`as of ${generatedEn}`} /></span>
   </div>
   <p style="margin-top:10px;font-size:17px;color:var(--soft)">
     <span data-lang="tr">En çok {WEEKDAYS.tr[topW].toLocaleLowerCase('tr-TR')} günleri ve {hh(topH)} civarında commit atmışım. Commit'lerin %{pct(weekend)} kadarı hafta sonuna, %{pct(night)} kadarı gece 22:00-06:00 arasına düşüyor.</span>

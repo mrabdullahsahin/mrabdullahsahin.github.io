@@ -1,5 +1,6 @@
 ---
 import { KINDS, fmtDate, type LogItem } from '../lib/site'
+import { withUtm } from '../lib/utm'
 import T from './T.astro'
 
 interface Props {
@@ -50,7 +51,7 @@ const kinds = (Object.keys(KINDS) as (keyof typeof KINDS)[]).filter((k) => items
                   </div>
                   <p>
                     <T tr={it.tr} en={it.en} />
-                    {it.link && <> <a href={it.link} rel="noopener" target="_blank">↗</a></>}
+                    {it.link && <> <a href={withUtm(it.link, 'log', it.id)} rel="noopener" target="_blank">↗</a></>}
                   </p>
                 </div>
               </li>
