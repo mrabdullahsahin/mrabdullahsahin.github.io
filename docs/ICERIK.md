@@ -14,7 +14,7 @@ başlatmak düzen sağlar: `2026-11-26-yeni-ozellik.md`. Örnek: `src/content/lo
 ---
 date: 2026-11-26          # YYYY-AA-GG, YYYY-AA veya YYYY
 kind: feature             # launch · feature · sold · close · learn · life · note
-project: fikrin-hayati    # isteğe bağlı — projenin dosya adı
+project: fikrin-hayati    # isteğe bağlı: projenin dosya adı
 tr: 'Kısa Türkçe metin.'
 en: 'Short English text.' # isteğe bağlı; yoksa Türkçesi gösterilir
 link: 'https://…'         # isteğe bağlı

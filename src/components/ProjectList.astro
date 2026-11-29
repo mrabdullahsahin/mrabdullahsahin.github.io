@@ -21,7 +21,7 @@ const tabs = [{ id: 'all', tr: 'Tümü', en: 'All', n: projects.length }, ...pre
   </div>
   <p class="legend">
     {present.map((g) => (
-      <span class={`st-${g}`}><i></i><T tr={`${label(g).tr} — ${label(g).noteTr}`} en={`${label(g).en} — ${label(g).noteEn}`} /></span>
+      <span class={`st-${g}`}><i></i><T tr={`${label(g).tr}: ${label(g).noteTr}`} en={`${label(g).en}: ${label(g).noteEn}`} /></span>
     ))}
   </p>
   <ol class="plist reflow">

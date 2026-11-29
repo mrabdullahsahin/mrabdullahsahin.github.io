@@ -40,7 +40,7 @@ const kinds = (Object.keys(KINDS) as (keyof typeof KINDS)[]).filter((k) => items
           <ol class="entries">
             {list.map((it) => (
               <li class={`entry k-${it.kind}`} id={`e-${it.id}`} data-year={it.year} data-kind={it.kind}>
-                <time datetime={it.date} title={fmtDate(it.date, 'tr')}>{showYears && it.date.length === 4 ? <span aria-label={it.date}>—</span> : <T tr={showYears ? fmtDate(it.date, 'tr', false) : fmtDate(it.date, 'tr')} en={showYears ? fmtDate(it.date, 'en', false) : fmtDate(it.date, 'en')} />}</time>
+                <time datetime={it.date} title={fmtDate(it.date, 'tr')}>{showYears && it.date.length === 4 ? <span aria-label={it.date}>·</span> : <T tr={showYears ? fmtDate(it.date, 'tr', false) : fmtDate(it.date, 'tr')} en={showYears ? fmtDate(it.date, 'en', false) : fmtDate(it.date, 'en')} />}</time>
                 <span class="rail" aria-hidden="true"><i></i></span>
                 <div class="ebox">
                   <div class="meta">

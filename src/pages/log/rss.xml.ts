@@ -5,7 +5,7 @@ import { KINDS, getLog, sortKey } from '../../lib/site'
 export async function GET(context: APIContext) {
   const log = await getLog()
   return rss({
-    title: 'Abdullah Şahin — Günlük',
+    title: 'Abdullah Şahin | Günlük',
     description: 'Lansmanlar, özellikler, satışlar, kapanışlar ve öğrendiklerim.',
     site: context.site!,
     trailingSlash: false,

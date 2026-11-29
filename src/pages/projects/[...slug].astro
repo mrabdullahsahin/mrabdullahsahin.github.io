@@ -22,10 +22,10 @@ const Content = project.body !== undefined ? (await render(project)).Content : n
 const log = (await getLog()).filter((e) => e.project?.id === project.id)
 const posts = (await getPosts()).filter((p) => p.data.projects.some((r) => r.id === project.id))
 const stats = repoStats(d.repo)
-// 50–60 characters reads best in search results: use the fullest title that fits
+// 50-60 characters reads best in search results: use the fullest title that fits
 const title =
-  [`${d.name} — ${s.en} side project by Abdullah Şahin`, `${d.name} — side project by Abdullah Şahin`].find((t) => t.length <= 60) ??
-  `${d.name} — Abdullah Şahin`
+  [`${d.name}: ${s.en} side project by Abdullah Şahin`, `${d.name}: side project by Abdullah Şahin`].find((t) => t.length <= 60) ??
+  `${d.name} | Abdullah Şahin`
 ---
 
 <BaseLayout title={title} description={d.description} canonical={`/projects/${project.id}`} image={`projects/${project.id}`} nav="projects">

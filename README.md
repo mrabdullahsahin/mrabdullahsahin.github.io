@@ -1,6 +1,6 @@
 # Abdullah Şahin
 
-> abdullahsahin.org — Software engineer. Side projects and writing about what they teach me.
+> abdullahsahin.org: Software engineer. Side projects and writing about what they teach me.
 
 ![Astro](https://img.shields.io/badge/Astro-v7-orange?style=flat-square&logo=astro)
 ![TypeScript](https://img.shields.io/badge/TypeScript-v5.0-blue?style=flat-square&logo=typescript)
@@ -80,7 +80,7 @@ Türkçe içerik...
 ```mdx
 ---
 name: 'Project Name'
-years: '2023 —'
+years: '2023 →'
 status: 'live'          # live | acquired | open-source | paused | sunset | failed
 statusLabel: 'active'
 statusLabelTr: 'aktif'
@@ -107,7 +107,7 @@ Türkçe proje hikayesi...
 
 ## Deployment
 
-Push or merge to the `master` branch — GitHub Actions builds and deploys to GitHub Pages. It also rebuilds `master` daily to refresh GitHub statistics.
+Push or merge to the `master` branch. GitHub Actions builds and deploys to GitHub Pages. It also rebuilds `master` daily to refresh GitHub statistics.
 
 Workflow: `.github/workflows/gh-pages.yml`
 
