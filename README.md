@@ -2,7 +2,7 @@
 
 > abdullahsahin.org — Software engineer. Side projects and writing about what they teach me.
 
-![Astro](https://img.shields.io/badge/Astro-v5.0-orange?style=flat-square&logo=astro)
+![Astro](https://img.shields.io/badge/Astro-v7-orange?style=flat-square&logo=astro)
 ![TypeScript](https://img.shields.io/badge/TypeScript-v5.0-blue?style=flat-square&logo=typescript)
 
 Personal website built with **Astro** and **MDX**. Bilingual (EN/TR), static, deployed to GitHub Pages.
@@ -11,8 +11,8 @@ Personal website built with **Astro** and **MDX**. Bilingual (EN/TR), static, de
 
 ### Prerequisites
 
-- **Node.js** v18+
-- **pnpm**
+- **Node.js** v24+
+- **pnpm** v12 (pinned via `packageManager`)
 
 ### Installation
 
