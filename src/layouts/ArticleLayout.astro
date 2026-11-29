@@ -1,5 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro'
+import T from '../components/T.astro'
+import { fmtNum, type textStats } from '../lib/site'
+type Stats = ReturnType<typeof textStats>
 
 interface Props {
   title: string
@@ -13,6 +16,9 @@ interface Props {
   slug: string
   prevPost?: { slug: string; title: string; titleTr: string }
   nextPost?: { slug: string; title: string; titleTr: string }
+  statsTr: Stats
+  statsEn: Stats
+  related?: { id: string; name: string }[]
 }
 
 const {
@@ -27,7 +33,14 @@ const {
   slug,
   prevPost,
   nextPost,
+  statsTr,
+  statsEn,
+  related = [],
 } = Astro.props
+const ageYears = new Date().getFullYear() - Number(date.slice(0, 4))
+const cells = (st: Stats, l: 'tr' | 'en') => l === 'tr'
+  ? [[`${st.readMin} dk`, 'okuma süresi'], [`${st.aloudMin} dk`, 'sesli okuma'], [fmtNum(st.words, l), 'kelime'], [fmtNum(st.letters, l), 'harf'], [fmtNum(st.sentences, l), 'cümle'], [fmtNum(st.paragraphs, l), 'paragraf'], [String(st.perSentence).replace('.', ','), 'kelime / cümle'], [fmtNum(st.unique, l), 'farklı kelime'], [st.longest, 'en uzun kelime']]
+  : [[`${st.readMin} min`, 'reading time'], [`${st.aloudMin} min`, 'read aloud'], [fmtNum(st.words, l), 'words'], [fmtNum(st.letters, l), 'letters'], [fmtNum(st.sentences, l), 'sentences'], [fmtNum(st.paragraphs, l), 'paragraphs'], [String(st.perSentence), 'words / sentence'], [fmtNum(st.unique, l), 'unique words'], [st.longest, 'longest word']]
 
 const [year, month] = date.split('-')
 const dateLabel = `${year}·${month}`
@@ -62,10 +75,7 @@ const dateLabel = `${year}·${month}`
           <span class="read-time">{readTime} min read</span>
         </div>
 
-        <h1>
-          <span data-en={title} set:html={title} />
-          <span data-tr={titleTr} set:html={titleTr} style="display:none" />
-        </h1>
+        <h1 data-en={title} data-tr={titleTr}>{title}</h1>
 
         <p class="standfirst" data-en={description} data-tr={descriptionTr}>
           {description}
@@ -80,6 +90,29 @@ const dateLabel = `${year}·${month}`
             >Aa</button
           >
         </div>
+
+        {related.length > 0 && (
+          <p class="art-related">
+            <T tr="İlgili proje:" en="Related project:" />
+            {related.map((r) => <a class="chip" href={`/projects/${r.id}`}>{r.name}</a>)}
+          </p>
+        )}
+
+        {ageYears >= 3 && (
+          <p class="age" role="note">
+            <T tr={`Bu yazı ${ageYears} yıl önce yazıldı; bazı bilgiler değişmiş olabilir.`} en={`This post is ${ageYears} years old; some details may have changed.`} />
+          </p>
+        )}
+
+        {[['tr', statsTr], ['en', statsEn]].map(([l, st]: any) => (
+          <section class="art-stats" data-lang={l} aria-label={l === 'tr' ? 'Yazı istatistikleri' : 'Post statistics'}>
+            <div class="g">{cells(st, l).map(([v, k]) => <div><b>{v}</b><span>{k}</span></div>)}</div>
+            <div class="score">
+              <div class="top"><span>{l === 'tr' ? 'Okunabilirlik (Ateşman)' : 'Readability (Flesch)'}: <strong style="color:var(--ink)">{st.score}</strong> · {st.level}</span><span>{l === 'tr' ? '0 zor · 100 kolay' : '0 hard · 100 easy'}</span></div>
+              <div class="scale" aria-hidden="true"><i style={`--x:${st.score}%`}></i></div>
+            </div>
+          </section>
+        ))}
 
         <details class="toc-mobile">
           <summary>Contents</summary>

@@ -4,6 +4,9 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  schedule:
+    # every day at 03:17 (Turkey 06:17): refresh GitHub stats and the timeline
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read
@@ -20,6 +23,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # scheduled runs start from the default branch; always publish what is on master
+          ref: ${{ github.event_name == 'schedule' && 'master' || github.ref }}
+
+      - name: Restore GitHub stats cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/repos
+          key: repos-${{ github.run_id }}
+          restore-keys: repos-
 
       - name: Install pnpm
         uses: pnpm/action-setup@v2
@@ -29,14 +42,16 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'pnpm'
 
       - name: Install dependencies
         run: pnpm install
 
-      - name: Build site
+      - name: Build site (fetches GitHub stats first)
         run: pnpm build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

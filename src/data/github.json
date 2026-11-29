@@ -1,0 +1,653 @@
+{
+  "generatedAt": "2026-11-29T15:33:46.764Z",
+  "owner": "mrabdullahsahin",
+  "repos": {
+    "mrabdullahsahin/21-App": {
+      "commits": 34,
+      "others": 0,
+      "first": "2017-06-05T15:03:31+03:00",
+      "last": "2017-08-27T16:50:20+03:00",
+      "activeDays": 22,
+      "spanDays": 84,
+      "longestStreak": 5,
+      "sessions": 25,
+      "hours": 21.5,
+      "avgSessionMin": 52,
+      "added": 5606,
+      "removed": 3699,
+      "weekday": [
+        5,
+        5,
+        6,
+        4,
+        6,
+        4,
+        4
+      ],
+      "hour": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        6,
+        1,
+        3,
+        3,
+        6,
+        5,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "months": {
+        "2017-06": 26,
+        "2017-07": 2,
+        "2017-08": 6
+      },
+      "busiestDay": {
+        "date": "2017-08-26",
+        "commits": 4
+      },
+      "topFiles": [
+        {
+          "path": "21 App.sketch",
+          "commits": 23
+        },
+        {
+          "path": "App 21/App 21.xcodeproj/project.xcworkspace/xcuserdata/abdullah.xcuserdatad/UserInterfaceState.xcuserstate",
+          "commits": 20
+        },
+        {
+          "path": "App 21/App 21.xcodeproj/project.pbxproj",
+          "commits": 12
+        },
+        {
+          "path": "App 21/App 21/AppDelegate.swift",
+          "commits": 12
+        },
+        {
+          "path": "App 21/App 21/mainScreenVC.swift",
+          "commits": 8
+        }
+      ],
+      "languages": [
+        {
+          "name": "Swift",
+          "percent": 92.9
+        },
+        {
+          "name": "Storyboard",
+          "percent": 7
+        }
+      ],
+      "infra": [],
+      "dependencies": [],
+      "url": "https://github.com/mrabdullahsahin/21-App"
+    },
+    "mrabdullahsahin/acmextraordinary.com": {
+      "commits": 2,
+      "others": 0,
+      "first": "2022-04-16T03:03:45+03:00",
+      "last": "2022-04-16T03:24:26+03:00",
+      "activeDays": 1,
+      "spanDays": 1,
+      "longestStreak": 1,
+      "sessions": 1,
+      "hours": 0.8,
+      "avgSessionMin": 51,
+      "added": 35167,
+      "removed": 0,
+      "weekday": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "hour": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "months": {
+        "2022-04": 2
+      },
+      "busiestDay": {
+        "date": "2022-04-16",
+        "commits": 2
+      },
+      "topFiles": [
+        {
+          "path": ".gitignore",
+          "commits": 1
+        },
+        {
+          "path": "about.html",
+          "commits": 1
+        },
+        {
+          "path": "blog-detail.html",
+          "commits": 1
+        },
+        {
+          "path": "blog.html",
+          "commits": 1
+        },
+        {
+          "path": "contact.html",
+          "commits": 1
+        }
+      ],
+      "languages": [
+        {
+          "name": "CSS",
+          "percent": 48.2
+        },
+        {
+          "name": "HTML",
+          "percent": 41.1
+        },
+        {
+          "name": "SCSS",
+          "percent": 8.3
+        },
+        {
+          "name": "JavaScript",
+          "percent": 2.4
+        }
+      ],
+      "infra": [
+        "Custom domain"
+      ],
+      "dependencies": [],
+      "url": "https://github.com/mrabdullahsahin/acmextraordinary.com"
+    },
+    "mrabdullahsahin/fikrinhayati": {
+      "commits": 113,
+      "others": 2,
+      "first": "2017-08-03T10:03:19+03:00",
+      "last": "2026-01-22T22:35:24+03:00",
+      "activeDays": 25,
+      "spanDays": 3095,
+      "longestStreak": 5,
+      "sessions": 29,
+      "hours": 32.8,
+      "avgSessionMin": 68,
+      "added": 7816,
+      "removed": 2680,
+      "weekday": [
+        11,
+        11,
+        0,
+        10,
+        31,
+        16,
+        34
+      ],
+      "hour": [
+        16,
+        6,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        4,
+        4,
+        11,
+        10,
+        1,
+        11,
+        6,
+        2,
+        1,
+        13,
+        13,
+        6
+      ],
+      "months": {
+        "2017-08": 9,
+        "2017-09": 2,
+        "2018-12": 3,
+        "2019-01": 2,
+        "2021-09": 52,
+        "2021-10": 11,
+        "2021-11": 1,
+        "2022-02": 1,
+        "2022-03": 1,
+        "2025-12": 25,
+        "2026-01": 6
+      },
+      "busiestDay": {
+        "date": "2021-09-12",
+        "commits": 19
+      },
+      "topFiles": [
+        {
+          "path": "config.yml",
+          "commits": 23
+        },
+        {
+          "path": "README.md",
+          "commits": 20
+        },
+        {
+          "path": ".github/workflows/gh-pages.yml",
+          "commits": 8
+        },
+        {
+          "path": "content/posts/koin.md",
+          "commits": 7
+        },
+        {
+          "path": "content/posts/wordgraphy.md",
+          "commits": 6
+        }
+      ],
+      "languages": [
+        {
+          "name": "Markdown",
+          "percent": 59
+        },
+        {
+          "name": "Astro",
+          "percent": 21.9
+        },
+        {
+          "name": "TypeScript",
+          "percent": 9.4
+        },
+        {
+          "name": "JavaScript",
+          "percent": 3.8
+        },
+        {
+          "name": "CSS",
+          "percent": 2.9
+        },
+        {
+          "name": "MDX",
+          "percent": 2.7
+        }
+      ],
+      "infra": [
+        "Astro",
+        "Netlify",
+        "GitHub Actions",
+        "Tailwind CSS",
+        "React"
+      ],
+      "dependencies": [
+        "@astrojs/check",
+        "@astrojs/mdx",
+        "@astrojs/react",
+        "@astrojs/sitemap",
+        "@digi4care/astro-google-tagmanager",
+        "@justinribeiro/lite-youtube",
+        "@tailwindcss/forms",
+        "@tailwindcss/typography",
+        "@tailwindcss/vite",
+        "astro",
+        "astro-auto-import",
+        "astro-font",
+        "date-fns",
+        "fuse.js",
+        "gray-matter",
+        "marked",
+        "prettier",
+        "prettier-plugin-astro",
+        "prettier-plugin-tailwindcss",
+        "react",
+        "react-dom",
+        "react-icons",
+        "remark-collapse",
+        "remark-toc",
+        "sharp",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "url": "https://github.com/mrabdullahsahin/fikrinhayati"
+    },
+    "mrabdullahsahin/pratik-yapay-zeka": {
+      "commits": 143,
+      "others": 0,
+      "first": "2019-12-14T14:11:46+03:00",
+      "last": "2021-11-07T00:04:49+03:00",
+      "activeDays": 14,
+      "spanDays": 695,
+      "longestStreak": 6,
+      "sessions": 16,
+      "hours": 31,
+      "avgSessionMin": 116,
+      "added": 85474,
+      "removed": 389,
+      "weekday": [
+        31,
+        23,
+        14,
+        14,
+        12,
+        48,
+        1
+      ],
+      "hour": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        14,
+        12,
+        6,
+        5,
+        6,
+        28,
+        21,
+        16,
+        9,
+        0,
+        6,
+        9,
+        1,
+        0,
+        0
+      ],
+      "months": {
+        "2019-12": 137,
+        "2020-01": 5,
+        "2021-11": 1
+      },
+      "busiestDay": {
+        "date": "2019-12-14",
+        "commits": 30
+      },
+      "topFiles": [
+        {
+          "path": "mkdocs.yml",
+          "commits": 36
+        },
+        {
+          "path": "CHANGELOG.md",
+          "commits": 18
+        },
+        {
+          "path": "README.md",
+          "commits": 17
+        },
+        {
+          "path": "docs/changelog.md",
+          "commits": 14
+        },
+        {
+          "path": "docs/index.md",
+          "commits": 10
+        }
+      ],
+      "languages": [
+        {
+          "name": "Jupyter Notebook",
+          "percent": 95.9
+        },
+        {
+          "name": "Markdown",
+          "percent": 4
+        }
+      ],
+      "infra": [
+        "MkDocs",
+        "Custom domain"
+      ],
+      "dependencies": [],
+      "url": "https://github.com/mrabdullahsahin/pratik-yapay-zeka"
+    },
+    "mrabdullahsahin/producthuntturkey.com": {
+      "commits": 379,
+      "others": 0,
+      "first": "2021-10-29T09:53:45+03:00",
+      "last": "2022-08-28T17:17:02+03:00",
+      "activeDays": 63,
+      "spanDays": 304,
+      "longestStreak": 15,
+      "sessions": 68,
+      "hours": 83.7,
+      "avgSessionMin": 74,
+      "added": 9499,
+      "removed": 3707,
+      "weekday": [
+        71,
+        74,
+        22,
+        20,
+        17,
+        117,
+        58
+      ],
+      "hour": [
+        25,
+        2,
+        7,
+        0,
+        0,
+        0,
+        2,
+        9,
+        0,
+        4,
+        2,
+        6,
+        3,
+        6,
+        20,
+        20,
+        29,
+        25,
+        21,
+        24,
+        51,
+        43,
+        52,
+        28
+      ],
+      "months": {
+        "2021-10": 4,
+        "2022-01": 101,
+        "2022-02": 119,
+        "2022-03": 97,
+        "2022-06": 34,
+        "2022-07": 7,
+        "2022-08": 17
+      },
+      "busiestDay": {
+        "date": "2022-06-28",
+        "commits": 25
+      },
+      "topFiles": [
+        {
+          "path": "producthuntturkey/templates/partials/_base.html",
+          "commits": 36
+        },
+        {
+          "path": "producthuntturkey/templates/add-your-startup.html",
+          "commits": 25
+        },
+        {
+          "path": "producthuntturkey/locale/tr/LC_MESSAGES/django.po",
+          "commits": 22
+        },
+        {
+          "path": "producthuntturkey/products/views.py",
+          "commits": 21
+        },
+        {
+          "path": "producthuntturkey/templates/index.html",
+          "commits": 21
+        }
+      ],
+      "languages": [
+        {
+          "name": "HTML",
+          "percent": 37.8
+        },
+        {
+          "name": "JavaScript",
+          "percent": 34.1
+        },
+        {
+          "name": "Python",
+          "percent": 17.2
+        },
+        {
+          "name": "CSS",
+          "percent": 10.1
+        },
+        {
+          "name": "Markdown",
+          "percent": 0.6
+        }
+      ],
+      "infra": [
+        "Custom domain",
+        "Django"
+      ],
+      "dependencies": [
+        "asgiref",
+        "certifi",
+        "charset-normalizer",
+        "Django",
+        "django-environ",
+        "django-parler",
+        "django-ranged-response",
+        "django-rosetta",
+        "django-simple-captcha",
+        "idna",
+        "Pillow",
+        "polib",
+        "requests",
+        "six",
+        "sqlparse",
+        "urllib3"
+      ],
+      "url": "https://github.com/mrabdullahsahin/producthuntturkey.com"
+    },
+    "mrabdullahsahin/visoProject": {
+      "commits": 1,
+      "others": 0,
+      "first": "2021-01-03T19:24:43+03:00",
+      "last": "2021-01-03T19:24:43+03:00",
+      "activeDays": 1,
+      "spanDays": 1,
+      "longestStreak": 1,
+      "sessions": 1,
+      "hours": 0.5,
+      "avgSessionMin": 30,
+      "added": 202,
+      "removed": 0,
+      "weekday": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "months": {
+        "2021-01": 1
+      },
+      "busiestDay": {
+        "date": "2021-01-03",
+        "commits": 1
+      },
+      "topFiles": [
+        {
+          "path": "LICENSE",
+          "commits": 1
+        },
+        {
+          "path": "README.md",
+          "commits": 1
+        }
+      ],
+      "languages": [
+        {
+          "name": "Markdown",
+          "percent": 100
+        }
+      ],
+      "infra": [],
+      "dependencies": [],
+      "url": "https://github.com/mrabdullahsahin/visoProject"
+    }
+  },
+  "discovered": []
+}

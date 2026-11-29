@@ -1,0 +1,123 @@
+---
+import { MONTHS, MONTHS_SHORT, WEEKDAYS, fmtDate, fmtNum, githubData } from '../lib/site'
+import T from './T.astro'
+
+interface Props { repo: string; stats: any }
+const { repo, stats: g } = Astro.props
+const d = (iso: string) => iso.slice(0, 10)
+const y0 = Number(g.first.slice(0, 4)), y1 = Number(g.last.slice(0, 4))
+const mx = Math.max(1, ...(Object.values(g.months) as number[]))
+const rows: { y: number; cells: { m: number; n: number; lv: number }[]; total: number }[] = []
+for (let y = y1; y >= y0; y--) {
+  const cells = Array.from({ length: 12 }, (_, m) => {
+    const n = g.months[`${y}-${String(m + 1).padStart(2, '0')}`] || 0
+    return { m, n, lv: n === 0 ? 0 : Math.min(4, 1 + Math.floor((n / mx) * 3.999)) }
+  })
+  rows.push({ y, cells, total: cells.reduce((t, c) => t + c.n, 0) })
+}
+const wmx = Math.max(1, ...g.weekday), topW = g.weekday.indexOf(wmx)
+const hmx = Math.max(1, ...g.hour), topH = g.hour.indexOf(hmx)
+const night = g.hour.slice(0, 6).reduce((a: number, b: number) => a + b, 0) + g.hour[22] + g.hour[23]
+const weekend = g.weekday[5] + g.weekday[6]
+const pct = (n: number) => Math.round((n / g.commits) * 100)
+const hh = (h: number) => String(h).padStart(2, '0') + ':00'
+const lmx = Math.max(1, ...g.languages.map((l: any) => l.percent))
+const generated = fmtDate(githubData.generatedAt.slice(0, 10), 'tr')
+const generatedEn = fmtDate(githubData.generatedAt.slice(0, 10), 'en')
+const tiles = [
+  { tr: 'Commit', en: 'Commits', v: fmtNum(g.commits, 'tr'), str: g.others ? `+${g.others} katkıcı commit'i` : 'hepsi senin', sen: g.others ? `+${g.others} by contributors` : 'all yours' },
+  { tr: 'Tahmini çalışma', en: 'Estimated work', v: `~${fmtNum(Math.round(g.hours), 'tr')} sa`, ven: `~${Math.round(g.hours)} h`, str: `${g.sessions} oturum`, sen: `${g.sessions} sessions` },
+  { tr: 'Ortalama oturum', en: 'Average session', v: `${g.avgSessionMin} dk`, ven: `${g.avgSessionMin} min`, str: "commit'lere göre", sen: 'from commits' },
+  { tr: 'Aktif gün', en: 'Active days', v: fmtNum(g.activeDays, 'tr'), str: `${fmtNum(g.spanDays, 'tr')} günlük süre içinde`, sen: `across ${fmtNum(g.spanDays, 'en')} days` },
+  { tr: 'En uzun seri', en: 'Longest streak', v: `${g.longestStreak} gün`, ven: `${g.longestStreak} days`, str: 'art arda commit', sen: 'days in a row' },
+  { tr: 'En yoğun gün', en: 'Busiest day', v: `${g.busiestDay.commits} commit`, str: fmtDate(g.busiestDay.date, 'tr'), sen: fmtDate(g.busiestDay.date, 'en') },
+  { tr: 'Eklenen satır', en: 'Lines added', v: `+${fmtNum(g.added, 'tr')}`, ven: `+${fmtNum(g.added, 'en')}`, str: `−${fmtNum(g.removed, 'tr')} silinen`, sen: `−${fmtNum(g.removed, 'en')} removed` },
+  { tr: 'İlk → son commit', en: 'First → last commit', v: y0 === y1 ? String(y0) : `${y0} → ${y1}`, str: `${fmtDate(d(g.first), 'tr')} – ${fmtDate(d(g.last), 'tr')}`, sen: `${fmtDate(d(g.first), 'en')} – ${fmtDate(d(g.last), 'en')}` },
+]
+---
+
+<section aria-labelledby="code-title">
+  <div class="sec-head" style="margin:56px 0 0">
+    <T as="h2" id="code-title" tr="Kod geçmişi" en="Code history" style="margin:0" />
+    <span class="small muted"><a href={g.url}>{repo}</a> · <T tr={`${generated} itibarıyla`} en={`as of ${generatedEn}`} /></span>
+  </div>
+  <p style="margin-top:10px;font-size:17px;color:var(--soft)">
+    <span data-lang="tr">En çok {WEEKDAYS.tr[topW].toLocaleLowerCase('tr-TR')} günleri ve {hh(topH)} civarında commit atmışım. Commit'lerin %{pct(weekend)} kadarı hafta sonuna, %{pct(night)} kadarı gece 22:00–06:00 arasına düşüyor.</span>
+    <span data-lang="en">Most commits land on {WEEKDAYS.en[topW]}s around {hh(topH)}. {pct(weekend)}% fall on weekends and {pct(night)}% between 22:00 and 06:00.</span>
+  </p>
+
+  <div class="tiles">
+    {tiles.map((t) => (
+      <div><T tr={t.tr} en={t.en} /><T as="b" tr={t.v} en={t.ven ?? t.v} /><T as="small" tr={t.str} en={t.sen} /></div>
+    ))}
+  </div>
+
+  <T as="h3" tr="Commit takvimi" en="Commit calendar" />
+  <T as="p" class="small muted" style="margin:-8px 0 14px" tr="Her satır bir yıl, her kare bir ay. Koyulaştıkça o ay daha çok commit var." en="Each row is a year, each square a month. Darker means more commits." />
+  <div style="overflow-x:auto">
+    <div class="heat" role="table" aria-label="Commits per month">
+      <div class="r" role="row"><span role="columnheader"></span>{MONTHS_SHORT.en.map((m, i) => <T role="columnheader" class="hd" tr={MONTHS_SHORT.tr[i]} en={m} />)}<T role="columnheader" class="hd" style="text-align:right" tr="Toplam" en="Total" /></div>
+      {rows.map((r) => (
+        <div class="r" role="row">
+          <span role="rowheader">{r.y}</span>
+          {r.cells.map((c) => {
+            const tip = { tr: `${MONTHS.tr[c.m]} ${r.y} · ${c.n} commit`, en: `${MONTHS.en[c.m]} ${r.y} · ${c.n} commits` }
+            return <span role="cell" tabindex="0" class={`c tipbar lv${c.lv}`} data-tip={tip.en} data-tip-tr={tip.tr} aria-label={tip.en}></span>
+          })}
+          <span role="cell">{r.total}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="heat-legend" aria-hidden="true"><T tr="Az" en="Less" />{[0, 1, 2, 3, 4].map((l) => <i class={`lv${l}`}></i>)}<T tr="Çok" en="More" /></div>
+
+  <T as="h3" tr="Haftanın günleri" en="Days of the week" />
+  <div class="wbars">
+    {g.weekday.map((n: number, k: number) => (
+      <div class:list={[{ top: k === topW }]}>
+        <T tr={WEEKDAYS.tr[k]} en={WEEKDAYS.en[k]} />
+        <span class="bar"><i class="tipbar" tabindex="0" data-tip={`${WEEKDAYS.en[k]} · ${n}`} data-tip-tr={`${WEEKDAYS.tr[k]} · ${n} commit`} style={`--w:${(n / wmx) * 100}%;--min:${n ? '4px' : '0'}`}></i></span>
+        <b>{n}</b>
+      </div>
+    ))}
+  </div>
+
+  <T as="h3" tr="Günün saatleri" en="Hours of the day" />
+  <div class="hbars">
+    {g.hour.map((n: number, h: number) => (
+      <i class:list={['tipbar', { top: h === topH }]} tabindex="0" data-tip={`${hh(h)} · ${n}`} data-tip-tr={`${hh(h)}–${hh((h + 1) % 24)} · ${n} commit`} style={`--h:${(n / hmx) * 100}%;--min:${n ? '3px' : '0'}`}></i>
+    ))}
+  </div>
+  <div class="haxis" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span></div>
+
+  <T as="h3" tr="Teknolojiler" en="Technologies" />
+  <div class="langs">
+    {g.languages.map((l: any) => (
+      <div><b>{l.name}</b><span class="bar"><i style={`--w:${(l.percent / lmx) * 100}%`}></i></span><em>%{String(l.percent).replace('.', ',')}</em></div>
+    ))}
+  </div>
+  {g.infra.length > 0 && (
+    <div style="margin-top:18px">
+      <T as="span" class="small muted" style="display:block;margin-bottom:8px" tr="Altyapı ve araçlar" en="Infrastructure and tools" />
+      <div class="tags">{g.infra.map((x: string) => <span>{x}</span>)}</div>
+    </div>
+  )}
+  {g.dependencies.length > 0 && (
+    <details style="margin-top:16px">
+      <summary><T tr={`Bağımlılıklar (${g.dependencies.length})`} en={`Dependencies (${g.dependencies.length})`} /></summary>
+      <div class="tags" style="padding-top:6px">{g.dependencies.map((x: string) => <code>{x}</code>)}</div>
+    </details>
+  )}
+
+  <T as="h3" tr="En çok değişen dosyalar" en="Most changed files" />
+  <ol class="files">
+    {g.topFiles.map((f: any) => <li><code>{f.path}</code><span class="muted">{f.commits} commit</span></li>)}
+  </ol>
+
+  <details style="margin-top:28px">
+    <summary><T tr="Bu sayılar nasıl hesaplandı?" en="How are these numbers calculated?" /></summary>
+    <T as="p" class="note"
+      tr="Repodaki varsayılan dalın commit geçmişi her derlemede yeniden okunur; merge commit'ler, yayın dalları ve kilit dosyaları hariçtir. Tahmini çalışma süresi: aralarında 2 saatten az olan commit'ler tek oturum sayılır, her oturuma 30 dakika eklenir. Commit atmadan geçen çalışma görünmediği için bu bir alt tahmindir. Saatler commit'in atıldığı yerel saate göredir."
+      en="The default branch's history is re-read on every build; merge commits, deploy branches and lock files are excluded. Estimated work: commits less than 2 hours apart count as one session, plus 30 minutes per session. Work without commits is invisible, so this is a lower bound. Hours are in the committer's local time." />
+  </details>
+</section>
