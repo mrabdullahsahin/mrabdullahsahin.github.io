@@ -28,7 +28,7 @@ const title =
   `${d.name} | Abdullah Şahin`
 ---
 
-<BaseLayout title={title} description={d.description} canonical={`/projects/${project.id}`} image={`projects/${project.id}`} nav="projects">
+<BaseLayout title={title} description={d.description} canonical={`/projects/${project.id}/`} image={`projects/${project.id}`} nav="projects" crumbs={[{ name: d.name, path: `/projects/${project.id}/` }]}>
   <main id="main" class="wrap">
     <div class="pd">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -83,8 +83,8 @@ const title =
       )}
 
       <nav class="pn" aria-label="More projects">
-        <a class="card-link" href={`/projects/${prev.id}`}><T tr="← Önceki proje" en="← Previous project" /><b>{prev.data.name}</b></a>
-        <a class="card-link next" href={`/projects/${next.id}`}><T tr="Sonraki proje →" en="Next project →" /><b>{next.data.name}</b></a>
+        <a class="card-link" href={`/projects/${prev.id}/`}><T tr="← Önceki proje" en="← Previous project" /><b>{prev.data.name}</b></a>
+        <a class="card-link next" href={`/projects/${next.id}/`}><T tr="Sonraki proje →" en="Next project →" /><b>{next.data.name}</b></a>
       </nav>
     </div>
   </main>

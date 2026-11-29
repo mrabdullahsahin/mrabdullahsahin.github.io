@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
       title: `${KINDS[e.kind].tr}${e.project ? ` · ${e.project.name}` : ''}`,
       description: e.tr,
       pubDate: new Date(sortKey(e.date).replace(/-00/g, '-01')),
-      link: `/log?year=${e.year}#e-${e.id}`,
+      link: `/log/?year=${e.year}#e-${e.id}`,
     })),
   })
 }

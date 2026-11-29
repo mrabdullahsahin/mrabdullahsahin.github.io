@@ -50,10 +50,11 @@ const dateLabel = `${year}·${month}`
 <BaseLayout
   title={`${title} | Abdullah Şahin`}
   description={description}
-  canonical={`/writing/${slug}`}
+  canonical={`/writing/${slug}/`}
   type="article"
   image={`writing/${slug}`}
-  article={{ publishedTime: date, section: category }}
+  article={{ publishedTime: date, section: category, headline: title }}
+  crumbs={[{ name: 'Writing', path: '/writing/' }, { name: title, path: `/writing/${slug}/` }]}
   bodyClass="article-page"
 >
   <div id="progress" aria-hidden="true"></div>
@@ -63,7 +64,7 @@ const dateLabel = `${year}·${month}`
     <p class="crumb">
       <a href="/" data-en="index" data-tr="dizin">index</a>
       <span>/</span>
-      <a href="/writing" data-en="writing" data-tr="yazılar">writing</a>
+      <a href="/writing/" data-en="writing" data-tr="yazılar">writing</a>
       <span>/</span>
       {slug}
     </p>
@@ -95,7 +96,7 @@ const dateLabel = `${year}·${month}`
         {related.length > 0 && (
           <p class="art-related">
             <T tr="İlgili proje:" en="Related project:" />
-            {related.map((r) => <a class="chip" href={`/projects/${r.id}`}>{r.name}</a>)}
+            {related.map((r) => <a class="chip" href={`/projects/${r.id}/`}>{r.name}</a>)}
           </p>
         )}
 
@@ -129,7 +130,7 @@ const dateLabel = `${year}·${month}`
         (prevPost || nextPost) && (
           <nav class="art-pn" aria-label="More writing">
             {nextPost && (
-              <a class="next" href={`/writing/${nextPost.slug}`}>
+              <a class="next" href={`/writing/${nextPost.slug}/`}>
                 <span class="lbl" data-en="newer →" data-tr="daha yeni →">
                   newer →
                 </span>
@@ -139,7 +140,7 @@ const dateLabel = `${year}·${month}`
               </a>
             )}
             {prevPost && (
-              <a class="prev" href={`/writing/${prevPost.slug}`}>
+              <a class="prev" href={`/writing/${prevPost.slug}/`}>
                 <span class="lbl" data-en="← older" data-tr="← daha eski">
                   ← older
                 </span>

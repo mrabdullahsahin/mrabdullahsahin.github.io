@@ -10,21 +10,23 @@ interface Props {
   article?: {
     publishedTime: string
     section: string
+    headline: string
   }
   bodyClass?: string
+  crumbs?: import('../lib/schema').Crumb[]
   noindex?: boolean
   image?: string
   nav?: 'home' | 'projects' | 'log' | 'writing'
 }
 
-const { title, description, canonical, type, article, bodyClass, noindex, nav, image } = Astro.props
+const { title, description, canonical, type, article, bodyClass, noindex, nav, image, crumbs } = Astro.props
 import T from '../components/T.astro'
 ---
 
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
-    <Head title={title} description={description} canonical={canonical} type={type} article={article} noindex={noindex} image={image} />
+    <Head title={title} description={description} canonical={canonical} type={type} article={article} noindex={noindex} image={image} crumbs={crumbs} />
     <link rel="alternate" type="application/rss+xml" title="Abdullah Şahin | yazılar" href="/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title="Abdullah Şahin | günlük" href="/log/rss.xml" />
     <script is:inline>
@@ -50,8 +52,8 @@ import T from '../components/T.astro'
         </a>
         <nav class="nav" aria-label="Main">
           <T as="a" href="/#projects" tr="Projeler" en="Projects" data-nav="projects" aria-current={nav === 'projects' ? 'page' : undefined} />
-          <T as="a" href="/log" tr="Günlük" en="Log" data-nav="log" aria-current={nav === 'log' ? 'page' : undefined} />
-          <T as="a" href="/writing" tr="Yazılar" en="Writing" data-nav="writing" aria-current={nav === 'writing' ? 'page' : undefined} />
+          <T as="a" href="/log/" tr="Günlük" en="Log" data-nav="log" aria-current={nav === 'log' ? 'page' : undefined} />
+          <T as="a" href="/writing/" tr="Yazılar" en="Writing" data-nav="writing" aria-current={nav === 'writing' ? 'page' : undefined} />
           <T as="a" class="contact" href="mailto:hello@abdullahsahin.org" tr="İletişim" en="Contact" />
           <button class="ctrl" data-set-lang="en" aria-pressed="false">EN</button>
           <button class="ctrl" data-set-lang="tr" aria-pressed="false">TR</button>

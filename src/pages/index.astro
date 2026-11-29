@@ -30,7 +30,7 @@ const shownPosts = Math.min(5, posts.length)
       {current && (
         <p class="now rise">
           <span class="pulse" aria-hidden="true"></span>
-          <T tr="Şu an:" en="Now:" /> <a href={`/projects/${current.id}`}>{current.data.name}</a>
+          <T tr="Şu an:" en="Now:" /> <a href={`/projects/${current.id}/`}>{current.data.name}</a>
         </p>
       )}
       <p class="lead rise" style="--d:80ms">
@@ -55,7 +55,7 @@ const shownPosts = Math.min(5, posts.length)
     <section id="log" class="sec" aria-labelledby="log-title">
       <div class="sec-head">
         <T as="h2" id="log-title" tr="Günlük" en="Log" />
-        <T as="a" class="small" href="/log" tr={`Tüm günlük (${log.length}) →`} en={`Full log (${log.length}) →`} />
+        <T as="a" class="small" href="/log/" tr={`Tüm günlük (${log.length}) →`} en={`Full log (${log.length}) →`} />
       </div>
       <LogList items={recentLog} filters={false} />
     </section>
@@ -63,7 +63,7 @@ const shownPosts = Math.min(5, posts.length)
     <section id="writing" class="sec rv" aria-labelledby="writing-title">
       <div class="sec-head">
         <h2 id="writing-title"><T tr="Yazılar" en="Writing" /> <T class="muted" style="font-size:15px;font-weight:400;letter-spacing:0" tr={`son ${shownPosts}`} en={`latest ${shownPosts}`} /></h2>
-        <T as="a" class="small" href="/writing" tr={`Tüm yazılar (${posts.length}) →`} en={`All writing (${posts.length}) →`} />
+        <T as="a" class="small" href="/writing/" tr={`Tüm yazılar (${posts.length}) →`} en={`All writing (${posts.length}) →`} />
       </div>
       <PostList posts={posts.slice(0, 5)} />
     </section>

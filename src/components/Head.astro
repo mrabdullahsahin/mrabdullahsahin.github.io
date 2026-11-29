@@ -1,4 +1,6 @@
 ---
+import { jsonLdFor, type Crumb } from '../lib/schema'
+
 interface Props {
   title: string
   description: string
@@ -7,17 +9,21 @@ interface Props {
   article?: {
     publishedTime: string
     section: string
+    headline: string
   }
   noindex?: boolean
   /** Share image under /og, without extension. */
   image?: string
+  /** Breadcrumb trail below the home page; the last item is the current page. */
+  crumbs?: Crumb[]
 }
 
-const { title, description, canonical, type = 'website', article, noindex = false, image = 'home' } = Astro.props
+const { title, description, canonical, type = 'website', article, noindex = false, image = 'home', crumbs = [] } = Astro.props
 
 const site = 'https://abdullahsahin.org'
 const fullUrl = canonical ? `${site}${canonical}` : site
 const ogImage = `${site}/og/${image}.png`
+const jsonLd = jsonLdFor({ path: canonical ?? '/', title, description, image: ogImage, article, crumbs })
 ---
 
 <meta charset="UTF-8" />
@@ -28,7 +34,7 @@ const ogImage = `${site}/og/${image}.png`
 <meta name="author" content="Abdullah Şahin" />
 {!noindex && <link rel="canonical" href={fullUrl} />}
 
-{noindex && <meta name="robots" content="noindex,nofollow" />}
+<meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
 
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -71,40 +77,5 @@ const ogImage = `${site}/og/${image}.png`
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)" />
 
-<!-- JSON-LD: Person -->
-<script
-  type="application/ld+json"
-  set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Abdullah Şahin',
-    url: site,
-    email: 'hello@abdullahsahin.org',
-    sameAs: ['https://github.com/mrabdullahsahin'],
-  })}
-/>
-
-{
-  type === 'article' && article && (
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: title,
-        description: description,
-        url: fullUrl,
-        datePublished: article.publishedTime,
-        author: {
-          '@type': 'Person',
-          name: 'Abdullah Şahin',
-          url: site,
-        },
-        publisher: {
-          '@type': 'Person',
-          name: 'Abdullah Şahin',
-        },
-      })}
-    />
-  )
-}
+<!-- JSON-LD -->
+{!noindex && <script type="application/ld+json" set:html={jsonLd} />}

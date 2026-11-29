@@ -10,14 +10,14 @@ export const GET: APIRoute = async () => {
   const projectLines = projects
     .map(
       (p) =>
-        `- [${p.data.name}](${SITE}/projects/${p.id}): ${p.data.description} ${STATUS[p.data.status].en} (${projectYears(p, 'en')}).`,
+        `- [${p.data.name}](${SITE}/projects/${p.id}/): ${p.data.description} ${STATUS[p.data.status].en} (${projectYears(p, 'en')}).`,
     )
     .join('\n')
 
   const writingLines = writing
     .map((w) => {
       const [year, month] = w.data.date.split('-')
-      return `- [${w.data.title}](${SITE}/writing/${w.id}): ${w.data.description} (${year}-${month}).`
+      return `- [${w.data.title}](${SITE}/writing/${w.id}/): ${w.data.description} (${year}-${month}).`
     })
     .join('\n')
 
@@ -39,7 +39,7 @@ ${writingLines}
 ## About
 
 - [Homepage](${SITE}/): Summary numbers, a year-by-year timeline, projects with honest status (live / acquired / paused / sunset), the latest log entries and recent writing.
-- [Log](${SITE}/log): Dated entries on launches, features, sales, shutdowns and things learned.
+- [Log](${SITE}/log/): Dated entries on launches, features, sales, shutdowns and things learned.
 - [Log RSS](${SITE}/log/rss.xml) and [Writing RSS](${SITE}/rss.xml)
 - Contact: hello@abdullahsahin.org
 

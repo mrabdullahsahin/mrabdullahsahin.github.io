@@ -45,7 +45,7 @@ const kinds = (Object.keys(KINDS) as (keyof typeof KINDS)[]).filter((k) => items
                 <div class="ebox">
                   <div class="meta">
                     <T class="badge" tr={KINDS[it.kind].tr} en={KINDS[it.kind].en} />
-                    {showProject && it.project && <a href={`/projects/${it.project.id}`}>{it.project.name}</a>}
+                    {showProject && it.project && <a href={`/projects/${it.project.id}/`}>{it.project.name}</a>}
                     {it.auto && <T class="auto" tr="· otomatik" en="· automatic" />}
                   </div>
                   <p>
