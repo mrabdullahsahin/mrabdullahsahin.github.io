@@ -8,6 +8,10 @@ export default defineConfig({
   site: 'https://abdullahsahin.org',
   // keep Astro 5 whitespace handling; the 'jsx' default drops spaces between inline elements
   compressHTML: true,
+  // CSS ships inside each page (about 6 kB gzipped), so nothing blocks the first paint
+  build: { inlineStylesheets: 'always' },
+  // fetch the next page when a link is hovered or focused
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   markdown: {
     processor: unified({
       rehypePlugins: [
@@ -15,5 +19,5 @@ export default defineConfig({
       ],
     }),
   },
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/offline') })],
 })

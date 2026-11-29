@@ -1,22 +1,37 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'
+import ErrorPage from '../components/ErrorPage.astro'
+import PostList from '../components/PostList.astro'
 import T from '../components/T.astro'
+import { getPosts } from '../lib/site'
+
+const posts = (await getPosts()).slice(0, 3)
 ---
 
-<BaseLayout
-  title="404 | abdullahsahin.org"
-  description="Page not found."
-  noindex={true}
+<ErrorPage
+  code="404"
+  title="This page isn't on the timeline"
+  titleTr="Bu sayfa zaman çizgisinde yok"
+  text="The address may be mistyped, or the page was moved or removed. You can continue from one of the places below."
+  textTr="Adres yanlış yazılmış, sayfa taşınmış ya da kaldırılmış olabilir. Aşağıdaki yerlerden birinden devam edebilirsin."
 >
-  <main id="main" class="wrap">
-    <section class="hero">
-      <h1 class="h2">404</h1>
-      <T as="p" class="muted" style="margin-top:8px" tr="Bu sayfa mevcut değil." en="This page doesn't exist." />
-      <p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px">
-        <T as="a" class="chip btn-solid" href="/" tr="← Ana sayfa" en="← Home" />
-        <T as="a" class="chip" href="/log" tr="Günlük" en="Log" />
-        <T as="a" class="chip" href="/writing" tr="Yazılar" en="Writing" />
-      </p>
-    </section>
-  </main>
-</BaseLayout>
+  <p class="path" slot="detail" id="missing" hidden>
+    <T tr="Aranan adres:" en="Requested address:" /> <code></code>
+  </p>
+
+  {posts.length > 0 && (
+    <div class="err-more">
+      <T as="h2" tr="Son yazılar" en="Latest writing" />
+      <PostList posts={posts} />
+    </div>
+  )}
+</ErrorPage>
+
+<script>
+  const el = document.getElementById('missing')
+  if (el && !/^\/404(\.html|\/)?$/.test(location.pathname)) {
+    let path = location.pathname
+    try { path = decodeURIComponent(path) } catch {}
+    el.querySelector('code')!.textContent = path
+    el.hidden = false
+  }
+</script>

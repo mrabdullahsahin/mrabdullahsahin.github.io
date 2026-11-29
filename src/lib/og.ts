@@ -1,7 +1,7 @@
 /**
  * Social share images (1200×630), drawn at build time from the same data and
  * colours as the site, so they never go stale. Keep colours in sync with
- * the light theme in public/assets/site.css.
+ * the light theme in src/styles/site.css.
  */
 import { readFile } from 'node:fs/promises'
 import sharp from 'sharp'

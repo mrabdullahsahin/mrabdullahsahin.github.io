@@ -1,5 +1,6 @@
 ---
 import Head from '../components/Head.astro'
+import '../styles/site.css'
 
 interface Props {
   title: string
@@ -11,13 +12,12 @@ interface Props {
     section: string
   }
   bodyClass?: string
-  extraHead?: string
   noindex?: boolean
   image?: string
   nav?: 'home' | 'projects' | 'log' | 'writing'
 }
 
-const { title, description, canonical, type, article, bodyClass, extraHead, noindex, nav, image } = Astro.props
+const { title, description, canonical, type, article, bodyClass, noindex, nav, image } = Astro.props
 import T from '../components/T.astro'
 ---
 
@@ -27,8 +27,6 @@ import T from '../components/T.astro'
     <Head title={title} description={description} canonical={canonical} type={type} article={article} noindex={noindex} image={image} />
     <link rel="alternate" type="application/rss+xml" title="Abdullah Şahin | yazılar" href="/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title="Abdullah Şahin | günlük" href="/log/rss.xml" />
-    <link rel="stylesheet" href="/assets/site.css" />
-    {extraHead && <Fragment set:html={extraHead} />}
     <script is:inline>
       ;(function () {
         try {
@@ -46,8 +44,8 @@ import T from '../components/T.astro'
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/">
-          <img class="logo-light" src="/abdullah-sahin-logo-black.svg" alt="" width="30" height="34" />
-          <img class="logo-dark" src="/abdullah-sahin-logo.svg" alt="" width="30" height="34" />
+          <img class="logo-light" src="/abdullah-sahin-logo-black.svg" alt="" width="30" height="34" loading="lazy" decoding="async" />
+          <img class="logo-dark" src="/abdullah-sahin-logo.svg" alt="" width="30" height="34" loading="lazy" decoding="async" />
           Abdullah Şahin
         </a>
         <nav class="nav" aria-label="Main">
@@ -86,7 +84,9 @@ import T from '../components/T.astro'
     <button id="to-top" type="button" aria-label="Back to top" tabindex="-1">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
     </button>
-    <script is:inline src="/assets/app.js"></script>
-    <script is:inline src="/assets/site.js"></script>
+    <script>
+      import '../scripts/app.js'
+      import '../scripts/site.js'
+    </script>
   </body>
 </html>

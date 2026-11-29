@@ -333,3 +333,24 @@ details > summary { cursor: pointer; min-height: 40px; display: flex; align-item
   .strip { margin: 0 20px; }
   .tip-card { min-width: 220px; }
 }
+
+/* ---------- error pages ---------- */
+.err { padding: 72px 0 88px; }
+.err-code { font-size: clamp(5rem, 3rem + 12vw, 11rem); font-weight: 750; line-height: .95; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.err h1 { margin-top: 20px; }
+.err .text { margin-top: 10px; max-width: 54ch; font-size: 19px; color: var(--soft); }
+.err .path { margin-top: 14px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.err .path[hidden] { display: none; }
+.err .path code { padding: 3px 8px; border-radius: 6px; background: var(--sunk); font-family: var(--mono); color: var(--ink); }
+.err .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+/* the timeline strip, with one mark that is not there */
+.gap-line { position: relative; display: flex; justify-content: space-between; align-items: center; height: 64px; margin: 40px 0 0; }
+.gap-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: linear-gradient(90deg, var(--line2), var(--live)); }
+.gap-line i { position: relative; width: var(--s, 16px); height: var(--s, 16px); border-radius: 50%; background: var(--ink); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--ink); }
+.gap-line i.gone { width: 40px; height: 40px; background: var(--bg); border: 2px dashed var(--acc); box-shadow: 0 0 0 6px var(--bg); }
+.err-more { padding-top: 56px; }
+.err-more h2 { margin-bottom: 12px; font-size: 15px; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .gap-line i.gone { animation: drift 3.2s ease-in-out infinite; }
+}
+@keyframes drift { 50% { transform: translateY(-7px) rotate(25deg); } }

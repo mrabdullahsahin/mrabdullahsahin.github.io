@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import T from './T.astro'
+
+interface Props {
+  code: string
+  title: string
+  titleTr: string
+  text: string
+  textTr: string
+  retry?: boolean
+}
+const { code, title, titleTr, text, textTr, retry = false } = Astro.props
+const dots = [12, 18, 14, 22, null, 16, 14, 20]
+---
+
+<BaseLayout title={`${code === 'offline' ? 'Offline' : code} | abdullahsahin.org`} description={text} noindex={true}>
+  <main id="main" class="wrap">
+    <section class="err">
+      <p class="err-code rise">{code}</p>
+      <T as="h1" class="h2 rise" style="--d:60ms" tr={titleTr} en={title} />
+      <T as="p" class="text rise" style="--d:120ms" tr={textTr} en={text} />
+      <slot name="detail" />
+
+      <div class="gap-line" aria-hidden="true">
+        {dots.map((s) => (s ? <i style={`--s:${s}px`} /> : <i class="gone" />))}
+      </div>
+
+      <p class="actions">
+        {retry && <T as="button" type="button" class="chip btn-solid" data-retry tr="Tekrar dene" en="Try again" />}
+        <T as="a" class={retry ? 'chip' : 'chip btn-solid'} href="/" tr="← Ana sayfa" en="← Home" />
+        <T as="a" class="chip" href="/#projects" tr="Projeler" en="Projects" />
+        <T as="a" class="chip" href="/log" tr="Günlük" en="Log" />
+        <T as="a" class="chip" href="/writing" tr="Yazılar" en="Writing" />
+      </p>
+
+      <slot />
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  document.querySelector('[data-retry]')?.addEventListener('click', () => location.reload())
+</script>

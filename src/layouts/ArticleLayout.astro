@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro'
+import '../styles/article.css'
 import T from '../components/T.astro'
 import { fmtNum, type textStats } from '../lib/site'
 type Stats = ReturnType<typeof textStats>
@@ -53,7 +54,6 @@ const dateLabel = `${year}·${month}`
   type="article"
   image={`writing/${slug}`}
   article={{ publishedTime: date, section: category }}
-  extraHead={`<link rel="stylesheet" href="/assets/article.css" />`}
   bodyClass="article-page"
 >
   <div id="progress" aria-hidden="true"></div>
@@ -155,5 +155,7 @@ const dateLabel = `${year}·${month}`
   </main>
 
   <button id="totop" aria-label="Back to top">↑</button>
-  <script is:inline src="/assets/reader.js"></script>
+  <script>
+    import '../scripts/reader.js'
+  </script>
 </BaseLayout>

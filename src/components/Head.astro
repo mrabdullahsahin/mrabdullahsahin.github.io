@@ -26,7 +26,7 @@ const ogImage = `${site}/og/${image}.png`
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content="Abdullah Şahin" />
-<link rel="canonical" href={fullUrl} />
+{!noindex && <link rel="canonical" href={fullUrl} />}
 
 {noindex && <meta name="robots" content="noindex,nofollow" />}
 
@@ -40,7 +40,7 @@ const ogImage = `${site}/og/${image}.png`
 <meta property="og:site_name" content="abdullahsahin.org" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={fullUrl} />
+{!noindex && <meta property="og:url" content={fullUrl} />}
 <meta property="og:type" content={type} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:type" content="image/png" />
