@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "stats": "node scripts/github-stats.mjs",
+    "icons": "node scripts/icons.mjs",
     "build": "node scripts/github-stats.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check"
@@ -23,6 +24,7 @@
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/sitemap": "^3.7.6",
     "rehype-external-links": "^3.0.0",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3"
   }
 }

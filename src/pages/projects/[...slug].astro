@@ -24,7 +24,7 @@ const posts = (await getPosts()).filter((p) => p.data.projects.some((r) => r.id 
 const stats = repoStats(d.repo)
 ---
 
-<BaseLayout title={`${d.name} — Abdullah Şahin`} description={d.description} canonical={`/projects/${project.id}`} nav="projects">
+<BaseLayout title={`${d.name} — Abdullah Şahin`} description={d.description} canonical={`/projects/${project.id}`} image={`projects/${project.id}`} nav="projects">
   <main id="main" class="wrap">
     <div class="pd">
       <nav class="crumbs" aria-label="Breadcrumb">
