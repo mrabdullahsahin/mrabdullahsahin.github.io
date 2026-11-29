@@ -1,5 +1,6 @@
 import { glob } from 'astro/loaders'
-import { defineCollection, reference, z } from 'astro:content'
+import { defineCollection, reference } from 'astro:content'
+import { z } from 'astro/zod'
 
 /** YYYY, YYYY-MM or YYYY-MM-DD */
 const partialDate = z
@@ -47,7 +48,7 @@ const projects = defineCollection({
     end: partialDate.optional(),
     /** Public GitHub repository, "owner/name". Enables the code-history section. */
     repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/).optional(),
-    url: z.string().url().optional(),
+    url: z.url().optional(),
     /** Shown in the hero as "currently working on". */
     current: z.boolean().default(false),
     stack: z.string().optional(),
@@ -87,7 +88,7 @@ const log = defineCollection({
     project: reference('projects').optional(),
     tr: z.string(),
     en: z.string().optional(),
-    link: z.string().url().optional(),
+    link: z.url().optional(),
     draft: z.boolean().default(false),
   }),
 })

@@ -7,7 +7,8 @@ interface Props {
   class?: string
   [key: string]: any
 }
-const { tr, en = tr, as: Tag = 'span', class: cls, ...rest } = Astro.props
+const { tr, en = tr, as = 'span', class: cls, ...rest } = Astro.props
+const Tag: any = as
 ---
 
 <Tag class={cls} data-en={en} data-tr={tr} {...rest}>{en}</Tag>

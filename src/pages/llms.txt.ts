@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
   const projects = await getCollection('projects', ({ data }) => !data.draft)
   const writing = await getCollection('writing', ({ data }) => !data.draft)
 
-  const sortedProjects = projects.sort((a, b) => a.data.order - b.data.order)
+  const sortedProjects = projects.sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id))
   const sortedWriting = writing.sort((a, b) => b.data.date.localeCompare(a.data.date))
 
   const projectLines = sortedProjects
