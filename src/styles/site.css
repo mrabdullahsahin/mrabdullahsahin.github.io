@@ -147,11 +147,12 @@ html[data-theme="dark"] #theme-toggle .moon { display: block; }
 .linkbtn { border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; }
 
 /* ---------- projects ---------- */
-.seg { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: 4px; background: var(--sunk); border-radius: 12px; min-width: min(460px, 100%); }
-.seg .ind { position: absolute; top: 4px; left: 4px; width: calc((100% - 8px) / var(--n)); height: 40px; border-radius: 9px; background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); transform: translateX(calc(var(--i, 0) * 100%)); }
-.seg button { position: relative; z-index: 1; height: 40px; padding: 0 12px; border: 0; background: none; cursor: pointer; font-size: 14px; }
+.seg { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 4px; padding: 4px; background: var(--sunk); border-radius: 12px; min-width: min(460px, 100%); }
+.seg .ind { position: absolute; z-index: 2; pointer-events: none; top: 4px; left: 4px; width: calc((100% - 8px - (var(--n) - 1) * 4px) / var(--n)); height: 40px; border-radius: 9px; box-shadow: inset 0 0 0 1.5px var(--ink); transform: translateX(calc(var(--i, 0) * (100% + 4px))); }
+.seg button { height: 40px; padding: 0 12px; border: 0; border-radius: 9px; background: var(--pb, color-mix(in oklab, var(--ink) 7%, var(--surface))); color: var(--pf, var(--ink)); cursor: pointer; font-size: 14px; }
+.seg button.st-closed { --pb: color-mix(in oklab, var(--muted) 20%, var(--sunk)); --pf: var(--soft); }
 .seg button[aria-pressed="true"] { font-weight: 600; }
-.seg button span { color: var(--muted); font-weight: 400; }
+.seg button span { font-weight: 400; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); }

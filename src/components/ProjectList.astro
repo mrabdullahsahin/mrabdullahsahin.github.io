@@ -15,7 +15,7 @@ const tabs = [{ id: 'all', tr: 'Tümü', en: 'All', n: projects.length }, ...pre
     <div class="seg" role="group" aria-label="Status" style={`--n:${tabs.length}`}>
       <span class="ind" aria-hidden="true"></span>
       {tabs.map((t, i) => (
-        <button type="button" data-tab={t.id} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}><T tr={t.tr} en={t.en} /> <span>{t.n}</span></button>
+        <button type="button" class={`st-${t.id}`} data-tab={t.id} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}><T tr={t.tr} en={t.en} /> <span>{t.n}</span></button>
       ))}
     </div>
   </div>
