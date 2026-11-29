@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import T from '../components/T.astro'
 ---
 
 <BaseLayout
@@ -7,17 +8,15 @@ import BaseLayout from '../layouts/BaseLayout.astro'
   description="Page not found."
   noindex={true}
 >
-  <main id="main" style="padding-top: 20vh; text-align: center;">
-    <p style="font-size: 5rem; margin: 0;">404</p>
-    <p
-      data-en="This page doesn't exist."
-      data-tr="Bu sayfa mevcut değil."
-      style="margin-top: 1rem;"
-    >
-      This page doesn't exist.
-    </p>
-    <a href="/" data-en="← back to index" data-tr="← dizine dön" style="margin-top: 2rem; display: inline-block;">
-      ← back to index
-    </a>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <h1 class="h2">404</h1>
+      <T as="p" class="muted" style="margin-top:8px" tr="Bu sayfa mevcut değil." en="This page doesn't exist." />
+      <p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px">
+        <T as="a" class="chip btn-solid" href="/" tr="← Ana sayfa" en="← Home" />
+        <T as="a" class="chip" href="/log" tr="Günlük" en="Log" />
+        <T as="a" class="chip" href="/writing" tr="Yazılar" en="Writing" />
+      </p>
+    </section>
   </main>
 </BaseLayout>

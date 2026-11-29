@@ -27,7 +27,23 @@ Site runs at `http://localhost:4321`.
 
 To stop the development server, press `Ctrl + C` in the terminal.
 
+## Pages
+
+| Path | What it is |
+| :--- | :--- |
+| `/` | Numbers, timeline strip, projects, latest log entries, recent writing |
+| `/projects/<name>` | Story, facts, log, related writing, GitHub code history |
+| `/log` | Everything shipped, sold, shut down and learned |
+| `/writing` | Essays |
+
+## Images
+
+- **Share images** (`/og/*.png`, 1200×630) are drawn at build time by `src/lib/og.ts` for the home, log and writing pages and for every project and post. Nothing to update by hand.
+- **Icons** are generated from `public/abdullah-sahin-logo-black.svg` with `pnpm icons`.
+
 ## Content
+
+Day-to-day content guide (Turkish), including the log: [`docs/ICERIK.md`](docs/ICERIK.md).
 
 ### Writing (`src/content/writing/`)
 
@@ -91,7 +107,7 @@ Türkçe proje hikayesi...
 
 ## Deployment
 
-Push to the `development` branch — GitHub Actions builds and deploys automatically to GitHub Pages.
+Push or merge to the `master` branch — GitHub Actions builds and deploys to GitHub Pages. It also rebuilds `master` daily to refresh GitHub statistics.
 
 Workflow: `.github/workflows/gh-pages.yml`
 
@@ -100,6 +116,8 @@ Workflow: `.github/workflows/gh-pages.yml`
 | Script | Description |
 | :--- | :--- |
 | `pnpm dev` | Start local development server |
-| `pnpm build` | Build for production |
+| `pnpm build` | Fetch GitHub stats and build for production |
+| `pnpm stats` | Refresh GitHub stats only |
+| `pnpm icons` | Regenerate icons from the logo |
 | `pnpm preview` | Preview production build locally |
 | `pnpm check` | Run Astro type checking |

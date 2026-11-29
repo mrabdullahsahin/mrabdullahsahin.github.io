@@ -13,17 +13,18 @@ interface Props {
   bodyClass?: string
   extraHead?: string
   noindex?: boolean
+  image?: string
   nav?: 'home' | 'projects' | 'log' | 'writing'
 }
 
-const { title, description, canonical, type, article, bodyClass, extraHead, noindex, nav } = Astro.props
+const { title, description, canonical, type, article, bodyClass, extraHead, noindex, nav, image } = Astro.props
 import T from '../components/T.astro'
 ---
 
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
-    <Head title={title} description={description} canonical={canonical} type={type} article={article} noindex={noindex} />
+    <Head title={title} description={description} canonical={canonical} type={type} article={article} noindex={noindex} image={image} />
     <link rel="alternate" type="application/rss+xml" title="Abdullah Şahin — yazılar" href="/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title="Abdullah Şahin — günlük" href="/log/rss.xml" />
     <link rel="stylesheet" href="/assets/site.css" />

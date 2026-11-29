@@ -8,7 +8,7 @@ const posts = await getPosts()
 const years = [...new Set(posts.map((p) => p.data.date.slice(0, 4)))]
 ---
 
-<BaseLayout title="Writing — Abdullah Şahin" description="Essays on software, education and community." canonical="/writing" nav="writing">
+<BaseLayout title="Writing — Abdullah Şahin" description="Essays on software, education and community." canonical="/writing" nav="writing" image="writing">
   <main id="main" class="wrap">
     <section class="hero" style="padding-bottom:24px">
       <T as="h1" class="h2 rise" tr="Yazılar" en="Writing" />
