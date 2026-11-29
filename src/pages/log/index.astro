@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import T from '../../components/T.astro'
+import Strip from '../../components/Strip.astro'
+import LogList from '../../components/LogList.astro'
+import { getLog } from '../../lib/site'
+
+const log = await getLog()
+---
+
+<BaseLayout title="Günlük — Abdullah Şahin" description="A running log: launches, features, sales, shutdowns and things learned." canonical="/log" nav="log">
+  <main id="main" class="wrap">
+    <section class="hero" style="padding-bottom:12px">
+      <T as="h1" class="h2 rise" tr="Günlük" en="Log" />
+      <T as="p" class="muted rise" style="--d:80ms;margin-top:8px;max-width:60ch" tr="Ne yayınladım, ne sattım, ne kapattım, ne öğrendim. Kısa, tarihli ve dürüst." en="What I shipped, sold, shut down and learned. Short, dated and honest." />
+    </section>
+    <Strip items={log} />
+    <section style="padding-bottom:88px" aria-label="Entries">
+      <LogList items={log} />
+    </section>
+  </main>
+</BaseLayout>

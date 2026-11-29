@@ -1,0 +1,13 @@
+---
+/** Bilingual text: renders English, app.js swaps to Turkish via data-tr. */
+interface Props {
+  tr: string
+  en?: string
+  as?: string
+  class?: string
+  [key: string]: any
+}
+const { tr, en = tr, as: Tag = 'span', class: cls, ...rest } = Astro.props
+---
+
+<Tag class={cls} data-en={en} data-tr={tr} {...rest}>{en}</Tag>

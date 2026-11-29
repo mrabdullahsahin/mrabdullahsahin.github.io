@@ -1,104 +1,71 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { getCollection } from 'astro:content'
+import T from '../components/T.astro'
+import Strip from '../components/Strip.astro'
+import ProjectList from '../components/ProjectList.astro'
+import LogList from '../components/LogList.astro'
+import PostList from '../components/PostList.astro'
+import { STATUS, getLog, getPosts, getProjects, projectStart, yearOf } from '../lib/site'
 
-const projects = await getCollection('projects', ({ data }) => !data.draft)
-const writing = await getCollection('writing', ({ data }) => !data.draft)
+const projects = await getProjects()
+const posts = await getPosts()
+const log = await getLog()
 
-const sortedProjects = projects.sort((a, b) => a.data.order - b.data.order)
-
-const recentWriting = writing
-  .sort((a, b) => b.data.date.localeCompare(a.data.date))
-  .slice(0, 3)
-
-const statusColors: Record<string, string> = {
-  live: 'var(--st-live)',
-  acquired: 'var(--st-acquired)',
-  'open-source': 'var(--st-live)',
-  paused: 'var(--st-paused)',
-  sunset: 'var(--st-sunset)',
-  failed: 'var(--st-failed)',
-}
+const current = projects.find((p) => p.data.current)
+const liveCount = projects.filter((p) => STATUS[p.data.status].group === 'live').length
+const firstYear = Math.min(...projects.map((p) => yearOf(projectStart(p))))
+const years = new Date().getFullYear() - firstYear + 1
+const recentLog = log.slice(0, 8)
+const shownPosts = Math.min(5, posts.length)
 ---
 
 <BaseLayout
   title="Abdullah Şahin"
-  description="Software engineer. Side projects and writing about what they teach me."
+  description="Software engineer building SaaS and side projects — every project, alive or not, with a running log of what happened."
   canonical="/"
+  nav="home"
 >
-  <main id="main">
-
-    <section class="hero" data-screen-label="Hero" style="padding-top: 17vh;">
-      <h1
-        data-en="Software engineer. I build <em>side projects</em> and write about what they teach me."
-        data-tr="Yazılım mühendisi. <em>Side project</em> üretir, bana öğrettiklerini yazarım."
-      >
-        Software engineer. I build <em>side projects</em> and write about what they teach me.
-      </h1>
-      <p
-        class="sub"
-        data-en="Some are alive, a few are gone. All of them are listed below — the honest version."
-        data-tr="Bazıları yaşıyor, birkaçı yok artık. Hepsi aşağıda — dürüst hâliyle."
-      >
-        Some are alive, a few are gone. All of them are listed below — the honest version.
+  <main id="main" class="wrap">
+    <section class="hero">
+      {current && (
+        <p class="now rise">
+          <span class="pulse" aria-hidden="true"></span>
+          <T tr="Şu an:" en="Now:" /> <a href={`/projects/${current.id}`}>{current.data.name}</a>
+        </p>
+      )}
+      <p class="lead rise" style="--d:80ms">
+        <span data-lang="tr">Yazılım mühendisiyim. <span class="tag">{years} yıl</span> içinde <span class="tag">{projects.length} ürün</span> yaptım, <span class="tag live">{liveCount} tanesi yaşıyor</span>. Yolda öğrendiklerimi buraya yazıyorum.</span>
+        <span data-lang="en">Software engineer. In <span class="tag">{years} years</span> I've built <span class="tag">{projects.length} products</span>, <span class="tag live">{liveCount} still alive</span>. I write down what they teach me.</span>
       </p>
-      <div class="hero-links">
-        <a href="mailto:hello@abdullahsahin.org">hello@abdullahsahin.org</a>
-        <a href="https://github.com/mrabdullahsahin" rel="me">github</a>
-        <a href="/writing" data-en="writing →" data-tr="yazılar →">writing →</a>
+    </section>
+
+    <section class="stats rise" style="--d:160ms" aria-label="Numbers">
+      <div><b data-count-to={projects.length}>{projects.length}</b><T tr="ürün yayınladım" en="products shipped" /></div>
+      <div><b class="live" data-count-to={liveCount}>{liveCount}</b><T tr="hâlâ yaşıyor" en="still alive" /></div>
+      <div><b data-count-to={years}>{years}</b><T tr="yıldır üretiyorum" en="years of building" /></div>
+      <div><b data-count-to={posts.length}>{posts.length}</b><T tr="yazı" en="posts" /></div>
+    </section>
+
+    <Strip items={log} />
+
+    <section id="projects" class="rv" style="padding:24px 0 88px" aria-labelledby="projects-title">
+      <ProjectList projects={projects} />
+    </section>
+
+    <section id="log" class="sec" aria-labelledby="log-title">
+      <div class="sec-head">
+        <T as="h2" id="log-title" tr="Günlük" en="Log" />
+        <T as="a" class="small" href="/log" tr={`Tüm günlük (${log.length}) →`} en={`Full log (${log.length}) →`} />
       </div>
+      <LogList items={recentLog} filters={false} />
     </section>
 
-    <section id="projects" data-screen-label="Projects">
-      <h2 class="sec-label" data-en="Projects" data-tr="Projeler">Projects</h2>
-      <ul class="plist">
-        {sortedProjects.map((project) => (
-          <li>
-            <a class="prow" href={`/projects/${project.id}`}>
-              <span class="name">
-                {project.data.name}
-                <span class="yr">{project.data.years}</span>
-              </span>
-              <span class="status" style={`--c: ${statusColors[project.data.status]}`}>
-                <span class="dot"></span>
-                <span data-en={project.data.statusLabel} data-tr={project.data.statusLabelTr}>
-                  {project.data.statusLabel}
-                </span>
-              </span>
-              <span
-                class="desc"
-                data-en={project.data.description}
-                data-tr={project.data.descriptionTr}
-              >
-                {project.data.description}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <section id="writing" class="sec rv" aria-labelledby="writing-title">
+      <div class="sec-head">
+        <h2 id="writing-title"><T tr="Yazılar" en="Writing" /> <T class="muted" style="font-size:15px;font-weight:400;letter-spacing:0" tr={`son ${shownPosts}`} en={`latest ${shownPosts}`} /></h2>
+        <T as="a" class="small" href="/writing" tr={`Tüm yazılar (${posts.length}) →`} en={`All writing (${posts.length}) →`} />
+      </div>
+      <PostList posts={posts.slice(0, 5)} />
     </section>
-
-    <section id="writing" data-screen-label="Writing">
-      <h2 class="sec-label" data-en="Writing" data-tr="Yazılar">Writing</h2>
-      <ul class="wlist">
-        {recentWriting.map((post) => {
-          const [year, month] = post.data.date.split('-')
-          return (
-            <li>
-              <a class="wrow" href={`/writing/${post.id}`}>
-                <span class="t" data-en={post.data.title} data-tr={post.data.titleTr}>
-                  {post.data.title}
-                </span>
-                <span class="d">{year}·{month}</span>
-              </a>
-            </li>
-          )
-        })}
-      </ul>
-      <a class="more-link" href="/writing" data-en="all writing →" data-tr="tüm yazılar →">
-        all writing →
-      </a>
-    </section>
-
   </main>
 </BaseLayout>

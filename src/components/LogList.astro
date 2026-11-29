@@ -1,0 +1,69 @@
+---
+import { KINDS, fmtDate, type LogItem } from '../lib/site'
+import T from './T.astro'
+
+interface Props {
+  items: LogItem[]
+  filters?: boolean
+  showProject?: boolean
+  showYears?: boolean
+}
+const { items, filters = true, showProject = true, showYears = true } = Astro.props
+const years = [...new Set(items.map((i) => i.year))]
+const kinds = (Object.keys(KINDS) as (keyof typeof KINDS)[]).filter((k) => items.some((i) => i.kind === k))
+---
+
+<div data-log>
+  {filters && (
+    <div class="filters">
+      <div class="row" role="group" aria-label="Year">
+        <T class="lbl" tr="Yıl" en="Year" />
+        <button type="button" class="chip" data-year="all" aria-pressed="true" data-en="All" data-tr="Tümü">All</button>
+        {years.map((y) => <button type="button" class="chip" data-year={y} aria-pressed="false">{y}</button>)}
+      </div>
+      <div class="row" role="group" aria-label="Tag">
+        <T class="lbl" tr="Etiket" en="Tag" />
+        <button type="button" class="chip" data-kind="all" aria-pressed="true"><T tr="Tümü" en="All" /> <span class="n" data-n="all">{items.length}</span></button>
+        {kinds.map((k) => (
+          <button type="button" class={`chip k-${k}`} data-kind={k} aria-pressed="false" style="--c:var(--kd)"><span class="dot"></span><T tr={KINDS[k].tr} en={KINDS[k].en} /> <span class="n" data-n={k}>{items.filter((i) => i.kind === k).length}</span></button>
+        ))}
+        <span class="count" role="status"><span data-count>{items.length}</span> <T tr="kayıt" en="entries" /></span>
+      </div>
+    </div>
+  )}
+  <div class="reflow" data-groups>
+    {years.map((y) => {
+      const list = items.filter((i) => i.year === y)
+      return (
+        <section class="lgroup" data-group-year={y} aria-label={String(y)}>
+          {showYears && <h3>{y} <span><span data-gcount>{list.length}</span> <T tr="kayıt" en="entries" /></span></h3>}
+          <ol class="entries">
+            {list.map((it) => (
+              <li class={`entry k-${it.kind}`} id={`e-${it.id}`} data-year={it.year} data-kind={it.kind}>
+                <time datetime={it.date} title={fmtDate(it.date, 'tr')}>{showYears && it.date.length === 4 ? <span aria-label={it.date}>—</span> : <T tr={showYears ? fmtDate(it.date, 'tr', false) : fmtDate(it.date, 'tr')} en={showYears ? fmtDate(it.date, 'en', false) : fmtDate(it.date, 'en')} />}</time>
+                <span class="rail" aria-hidden="true"><i></i></span>
+                <div class="ebox">
+                  <div class="meta">
+                    <T class="badge" tr={KINDS[it.kind].tr} en={KINDS[it.kind].en} />
+                    {showProject && it.project && <a href={`/projects/${it.project.id}`}>{it.project.name}</a>}
+                    {it.auto && <T class="auto" tr="· otomatik" en="· automatic" />}
+                  </div>
+                  <p>
+                    <T tr={it.tr} en={it.en} />
+                    {it.link && <> <a href={it.link} rel="noopener" target="_blank">↗</a></>}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    })}
+  </div>
+  {filters && (
+    <div class="empty" data-empty hidden>
+      <T tr="Bu yıl ve etiket için kayıt yok." en="Nothing for this year and tag." />
+      <br /><button type="button" class="chip" data-reset style="margin-top:12px"><T tr="Filtreleri temizle" en="Clear filters" /></button>
+    </div>
+  )}
+</div>

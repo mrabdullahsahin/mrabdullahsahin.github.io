@@ -1,129 +1,87 @@
 ---
-import { getCollection, render } from 'astro:content'
+import { render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-
-const statusColors: Record<string, string> = {
-  live: 'var(--st-live)',
-  acquired: 'var(--st-acquired)',
-  'open-source': 'var(--st-live)',
-  paused: 'var(--st-paused)',
-  sunset: 'var(--st-sunset)',
-  failed: 'var(--st-failed)',
-}
+import T from '../../components/T.astro'
+import LogList from '../../components/LogList.astro'
+import PostList from '../../components/PostList.astro'
+import RepoStats from '../../components/RepoStats.astro'
+import { STATUS, getLog, getPosts, getProjects, projectYears, repoStats } from '../../lib/site'
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', ({ data }) => !data.draft)
-  const sorted = projects.sort((a, b) => a.data.order - b.data.order)
-  return sorted.map((project, i) => ({
+  const projects = await getProjects()
+  return projects.map((project, i) => ({
     params: { slug: project.id },
-    props: {
-      project,
-      prev: sorted[i - 1],
-      next: sorted[i + 1],
-    },
+    props: { project, prev: projects[(i - 1 + projects.length) % projects.length], next: projects[(i + 1) % projects.length] },
   }))
 }
 
 const { project, prev, next } = Astro.props
-const { Content } = await render(project)
+const d = project.data
+const s = STATUS[d.status]
+const Content = project.body !== undefined ? (await render(project)).Content : null
+const log = (await getLog()).filter((e) => e.project?.id === project.id)
+const posts = (await getPosts()).filter((p) => p.data.projects.some((r) => r.id === project.id))
+const stats = repoStats(d.repo)
 ---
 
-<BaseLayout
-  title={`${project.data.name} — Abdullah Şahin`}
-  description={project.data.description}
-  canonical={`/projects/${project.id}`}
-  extraHead={`<link rel="stylesheet" href="/assets/article.css" />`}
->
-  <main id="main">
-    <p class="crumb">
-      <a href="/" data-en="index" data-tr="dizin">index</a>
-      <span>/</span>
-      <a href="/#projects" data-en="projects" data-tr="projeler">projects</a>
-      <span>/</span>
-      {project.data.name}
-    </p>
+<BaseLayout title={`${d.name} — Abdullah Şahin`} description={d.description} canonical={`/projects/${project.id}`} nav="projects">
+  <main id="main" class="wrap">
+    <div class="pd">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <T as="a" class="chip" href="/#projects" tr="← Projeler" en="← Projects" />
+        <T tr={projectYears(project, 'tr')} en={projectYears(project, 'en')} />
+      </nav>
 
-    <section class="proj-hero">
-      <h1>
-        {project.data.name}
-        <span class="status" class:list={[project.data.status]} style={`--c: ${statusColors[project.data.status]}`}>
-          <span class="dot"></span>
-          <span data-en={project.data.statusLabel} data-tr={project.data.statusLabelTr}>
-            {project.data.statusLabel}
-          </span>
-        </span>
-      </h1>
-      <p
-        class="one-liner"
-        data-en={project.data.description}
-        data-tr={project.data.descriptionTr}
-      >
-        {project.data.description}
-      </p>
-    </section>
+      <header class="rise" style="padding-top:22px">
+        <span class={`st-${s.group}`}><span class="pill"><i></i><T tr={s.tr} en={s.en} /></span></span>
+        <h1>{d.name}</h1>
+        <T as="p" class="tagline" tr={d.descriptionTr} en={d.description} />
+        <div class="links">
+          {d.url && <T as="a" class="chip btn-solid" href={d.url} tr="Siteyi aç ↗" en="Open site ↗" />}
+          {d.repo && (
+            <a class="chip" href={`https://github.com/${d.repo}`}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"></path></svg>
+              {d.repo}
+            </a>
+          )}
+        </div>
+      </header>
 
-    <div class="meta-grid">
-      <div class="mg">
-        <span class="k" data-en="Years" data-tr="Yıllar">Years</span>
-        <span class="v">{project.data.years}</span>
-      </div>
-      {project.data.stack && (
-        <div class="mg">
-          <span class="k" data-en="Stack" data-tr="Yığın">Stack</span>
-          <span class="v">{project.data.stack}</span>
-        </div>
+      {Content && <div class="body rise" style="--d:100ms"><Content /></div>}
+
+      <dl class="facts">
+        <div><T as="dt" tr="Durum" en="Status" /><T as="dd" tr={`${s.tr} · ${s.noteTr}`} en={`${s.en} · ${s.noteEn}`} /></div>
+        {d.role && <div><T as="dt" tr="Rol" en="Role" /><T as="dd" tr={d.roleTr ?? d.role} en={d.role} /></div>}
+        <div><T as="dt" tr="Yıllar" en="Years" /><T as="dd" tr={projectYears(project, 'tr')} en={projectYears(project, 'en')} /></div>
+        {d.stack && <div><T as="dt" tr="Teknoloji" en="Stack" /><dd>{d.stack}</dd></div>}
+      </dl>
+
+      <section aria-labelledby="plog-title">
+        <T as="h2" id="plog-title" tr="Günlük" en="Log" />
+        {log.length > 0 ? (
+          <LogList items={log} filters={log.length > 6} showProject={false} showYears={false} />
+        ) : (
+          <T as="p" class="muted" tr="Bu proje için henüz günlük kaydı yok." en="No log entries for this project yet." />
+        )}
+      </section>
+
+      {posts.length > 0 && (
+        <section aria-labelledby="pposts-title">
+          <T as="h2" id="pposts-title" tr="İlgili yazılar" en="Related writing" />
+          <PostList posts={posts} />
+        </section>
       )}
-      {project.data.role && (
-        <div class="mg">
-          <span class="k" data-en="Role" data-tr="Rol">Role</span>
-          <span class="v" data-en={project.data.role} data-tr={project.data.roleTr ?? project.data.role}>
-            {project.data.role}
-          </span>
-        </div>
+
+      {stats ? (
+        <RepoStats repo={d.repo!} stats={stats} />
+      ) : (
+        !d.repo && <T as="p" class="empty" style="margin-top:48px" tr="Bu projenin kodu GitHub'da herkese açık değil, bu yüzden kod istatistiği gösterilmiyor." en="This project's code isn't public on GitHub, so there are no code statistics." />
       )}
-      {project.data.statusValue && (
-        <div class="mg">
-          <span class="k" data-en="Status" data-tr="Durum">Status</span>
-          <span
-            class="v"
-            data-en={project.data.statusValue}
-            data-tr={project.data.statusValueTr ?? project.data.statusValue}
-          >
-            {project.data.statusValue}
-          </span>
-        </div>
-      )}
+
+      <nav class="pn" aria-label="More projects">
+        <a class="card-link" href={`/projects/${prev.id}`}><T tr="← Önceki proje" en="← Previous project" /><b>{prev.data.name}</b></a>
+        <a class="card-link next" href={`/projects/${next.id}`}><T tr="Sonraki proje →" en="Next project →" /><b>{next.data.name}</b></a>
+      </nav>
     </div>
-
-    <article class="proj-body">
-      <Content />
-    </article>
-
-    {project.data.timeline.length > 0 && (
-      <ol class="tl">
-        {project.data.timeline.map((step) => (
-          <li class:list={[{ mark: step.mark }]}>
-            <span class="when" data-en={step.date} data-tr={step.dateTr ?? step.date}>{step.date}</span>
-            <span class="node"></span>
-            <span class="what" data-en={step.en} data-tr={step.tr} set:html={step.en}></span>
-          </li>
-        ))}
-      </ol>
-    )}
-
-    <nav class="pn" aria-label="Projects">
-      {prev && (
-        <a href={`/projects/${prev.id}`}>
-          <span class="lbl" data-en="← previous" data-tr="← önceki">← previous</span>
-          {prev.data.name}
-        </a>
-      )}
-      {next && (
-        <a class="next" href={`/projects/${next.id}`}>
-          <span class="lbl" data-en="next →" data-tr="sonraki →">next →</span>
-          {next.data.name}
-        </a>
-      )}
-    </nav>
   </main>
 </BaseLayout>

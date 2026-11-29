@@ -1,0 +1,42 @@
+---
+import { GROUP_ORDER, STATUS, projectYears, type Project } from '../lib/site'
+import T from './T.astro'
+
+interface Props { projects: Project[] }
+const { projects } = Astro.props
+const present = GROUP_ORDER.filter((g) => projects.some((p) => STATUS[p.data.status].group === g))
+const label = (g: string) => Object.values(STATUS).find((s) => s.group === g)!
+const tabs = [{ id: 'all', tr: 'Tümü', en: 'All', n: projects.length }, ...present.map((g) => ({ id: g, tr: label(g).tabTr, en: label(g).tabEn, n: projects.filter((p) => STATUS[p.data.status].group === g).length }))]
+---
+
+<div data-projects>
+  <div class="sec-head">
+    <T as="h2" id="projects-title" tr="Projeler" en="Projects" />
+    <div class="seg" role="group" aria-label="Status" style={`--n:${tabs.length}`}>
+      <span class="ind" aria-hidden="true"></span>
+      {tabs.map((t, i) => (
+        <button type="button" data-tab={t.id} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}><T tr={t.tr} en={t.en} /> <span>{t.n}</span></button>
+      ))}
+    </div>
+  </div>
+  <p class="legend">
+    {present.map((g) => (
+      <span class={`st-${g}`}><i></i><T tr={`${label(g).tr} — ${label(g).noteTr}`} en={`${label(g).en} — ${label(g).noteEn}`} /></span>
+    ))}
+  </p>
+  <ol class="plist reflow">
+    {projects.map((p) => {
+      const s = STATUS[p.data.status]
+      return (
+        <li data-group={s.group}>
+          <a class={`prow st-${s.group}`} href={`/projects/${p.id}`}>
+            <span class="nm">{p.data.name}</span>
+            <span><span class="pill"><i></i><T tr={s.tr} en={s.en} /></span></span>
+            <T class="ds" tr={p.data.descriptionTr} en={p.data.description} />
+            <span class="yr"><T tr={projectYears(p, 'tr')} en={projectYears(p, 'en')} /> <span class="arr">↗</span></span>
+          </a>
+        </li>
+      )
+    })}
+  </ol>
+</div>
