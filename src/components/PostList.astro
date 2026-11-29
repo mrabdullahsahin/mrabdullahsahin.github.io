@@ -12,7 +12,7 @@ const { posts } = Astro.props
     const en = textStats(p.body ?? '', 'en')
     return (
       <li>
-        <a class="post" href={`/writing/${p.id}`}>
+        <a class="post" href={`/writing/${p.id}/`}>
           <span class="num">{String(i + 1).padStart(2, '0')}</span>
           <span>
             <T class="t" tr={p.data.titleTr} en={p.data.title} />

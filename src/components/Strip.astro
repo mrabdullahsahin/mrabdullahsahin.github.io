@@ -30,7 +30,7 @@ const marks = years.map((y, i) => {
     <div class="fill"></div>
     {marks.map((m) => (
       <div class:list={['mk', { now: m.y === now, edge: m === marks[0] || m === marks[marks.length - 1] }]} data-year={m.y} style={`--x:${m.x.toFixed(2)}%;--s:${m.size}px;--d:${m.delay}ms;--shift:${m.shift}`}>
-        <a href={`/log?year=${m.y}`} aria-label={`${m.y}: ${m.list.length}`}>
+        <a href={`/log/?year=${m.y}`} aria-label={`${m.y}: ${m.list.length}`}>
           <span class="y">{m.y}</span>
           <span class="ball"></span>
           <span class="n">{m.list.length} <T tr="kayıt" en={m.list.length === 1 ? 'entry' : 'entries'} /></span>
@@ -39,7 +39,7 @@ const marks = years.map((y, i) => {
           <div class="tip-card">
             <span class="h">{m.y} · {m.list.length} <T tr="kayıt · yeniden eskiye" en="entries · newest first" /></span>
             {m.list.map((it) => (
-              <a href={`/log?year=${m.y}#e-${it.id}`} class={`k-${it.kind}`}>
+              <a href={`/log/?year=${m.y}#e-${it.id}`} class={`k-${it.kind}`}>
                 <span class="d"></span>
                 <span><b>{it.project?.name ?? KINDS[it.kind].en}</b><small><T tr={KINDS[it.kind].tr} en={KINDS[it.kind].en} /> · <T tr={fmtDate(it.date, 'tr', false)} en={fmtDate(it.date, 'en', false)} /></small></span>
                 <span aria-hidden="true" class="muted">→</span>

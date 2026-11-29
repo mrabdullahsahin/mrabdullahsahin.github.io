@@ -15,13 +15,13 @@ const tabs = [{ id: 'all', tr: 'Tümü', en: 'All', n: projects.length }, ...pre
     <div class="seg" role="group" aria-label="Status" style={`--n:${tabs.length}`}>
       <span class="ind" aria-hidden="true"></span>
       {tabs.map((t, i) => (
-        <button type="button" data-tab={t.id} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}><T tr={t.tr} en={t.en} /> <span>{t.n}</span></button>
+        <button type="button" class={`st-${t.id}`} data-tab={t.id} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}><T tr={t.tr} en={t.en} /> <span>{t.n}</span></button>
       ))}
     </div>
   </div>
   <p class="legend">
     {present.map((g) => (
-      <span class={`st-${g}`}><i></i><T tr={`${label(g).tr} — ${label(g).noteTr}`} en={`${label(g).en} — ${label(g).noteEn}`} /></span>
+      <span class={`st-${g}`}><i></i><T tr={`${label(g).tr}: ${label(g).noteTr}`} en={`${label(g).en}: ${label(g).noteEn}`} /></span>
     ))}
   </p>
   <ol class="plist reflow">
@@ -29,7 +29,7 @@ const tabs = [{ id: 'all', tr: 'Tümü', en: 'All', n: projects.length }, ...pre
       const s = STATUS[p.data.status]
       return (
         <li data-group={s.group}>
-          <a class={`prow st-${s.group}`} href={`/projects/${p.id}`}>
+          <a class={`prow st-${s.group}`} href={`/projects/${p.id}/`}>
             <span class="nm">{p.data.name}</span>
             <span><span class="pill"><i></i><T tr={s.tr} en={s.en} /></span></span>
             <T class="ds" tr={p.data.descriptionTr} en={p.data.description} />

@@ -3,7 +3,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 
-const BG = '#fbfaf7' // --bg in public/assets/site.css
+const BG = '#fbfaf7' // --bg in src/styles/site.css
 const logo = await readFile('public/abdullah-sahin-logo-black.svg', 'utf8')
 
 /** The logo (400×457) centred on an opaque tile, so it stays visible on dark tabs and iOS. */

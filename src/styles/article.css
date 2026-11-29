@@ -136,7 +136,7 @@
 :root { --read-scale: 1; }
 .article-body { font-size: calc(17.5px * var(--read-scale)); }
 html[data-readfont="serif"] .article-body {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--serif);
   font-size: calc(18.5px * var(--read-scale));
 }
 
@@ -261,7 +261,7 @@ html[data-readfont="serif"] .article-body {
   margin: 1.8em 0; padding-left: 20px;
   border-left: 2px solid var(--accent);
   color: var(--ink-2);
-  font-family: "Newsreader", Georgia, serif;
+  font-family: var(--serif);
   font-size: 1.1em; font-style: italic;
 }
 

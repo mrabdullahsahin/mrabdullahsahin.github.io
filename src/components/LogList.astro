@@ -1,5 +1,6 @@
 ---
 import { KINDS, fmtDate, type LogItem } from '../lib/site'
+import { withUtm } from '../lib/utm'
 import T from './T.astro'
 
 interface Props {
@@ -40,17 +41,17 @@ const kinds = (Object.keys(KINDS) as (keyof typeof KINDS)[]).filter((k) => items
           <ol class="entries">
             {list.map((it) => (
               <li class={`entry k-${it.kind}`} id={`e-${it.id}`} data-year={it.year} data-kind={it.kind}>
-                <time datetime={it.date} title={fmtDate(it.date, 'tr')}>{showYears && it.date.length === 4 ? <span aria-label={it.date}>—</span> : <T tr={showYears ? fmtDate(it.date, 'tr', false) : fmtDate(it.date, 'tr')} en={showYears ? fmtDate(it.date, 'en', false) : fmtDate(it.date, 'en')} />}</time>
+                <time datetime={it.date} title={fmtDate(it.date, 'tr')}>{showYears && it.date.length === 4 ? <span aria-label={it.date}>·</span> : <T tr={showYears ? fmtDate(it.date, 'tr', false) : fmtDate(it.date, 'tr')} en={showYears ? fmtDate(it.date, 'en', false) : fmtDate(it.date, 'en')} />}</time>
                 <span class="rail" aria-hidden="true"><i></i></span>
                 <div class="ebox">
                   <div class="meta">
                     <T class="badge" tr={KINDS[it.kind].tr} en={KINDS[it.kind].en} />
-                    {showProject && it.project && <a href={`/projects/${it.project.id}`}>{it.project.name}</a>}
+                    {showProject && it.project && <a href={`/projects/${it.project.id}/`}>{it.project.name}</a>}
                     {it.auto && <T class="auto" tr="· otomatik" en="· automatic" />}
                   </div>
                   <p>
                     <T tr={it.tr} en={it.en} />
-                    {it.link && <> <a href={it.link} rel="noopener" target="_blank">↗</a></>}
+                    {it.link && <> <a href={withUtm(it.link, 'log', it.id)} rel="noopener" target="_blank">↗</a></>}
                   </p>
                 </div>
               </li>

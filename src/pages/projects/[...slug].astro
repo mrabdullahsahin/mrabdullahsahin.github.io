@@ -5,6 +5,7 @@ import T from '../../components/T.astro'
 import LogList from '../../components/LogList.astro'
 import PostList from '../../components/PostList.astro'
 import RepoStats from '../../components/RepoStats.astro'
+import { withUtm } from '../../lib/utm'
 import { STATUS, getLog, getPosts, getProjects, projectYears, repoStats } from '../../lib/site'
 
 export async function getStaticPaths() {
@@ -22,9 +23,13 @@ const Content = project.body !== undefined ? (await render(project)).Content : n
 const log = (await getLog()).filter((e) => e.project?.id === project.id)
 const posts = (await getPosts()).filter((p) => p.data.projects.some((r) => r.id === project.id))
 const stats = repoStats(d.repo)
+// 50-60 characters reads best in search results: use the fullest title that fits
+const title =
+  [`${d.name}: ${s.en} side project by Abdullah Şahin`, `${d.name}: side project by Abdullah Şahin`].find((t) => t.length <= 60) ??
+  `${d.name} | Abdullah Şahin`
 ---
 
-<BaseLayout title={`${d.name} — Abdullah Şahin`} description={d.description} canonical={`/projects/${project.id}`} image={`projects/${project.id}`} nav="projects">
+<BaseLayout title={title} description={d.description} canonical={`/projects/${project.id}/`} image={`projects/${project.id}`} nav="projects" crumbs={[{ name: d.name, path: `/projects/${project.id}/` }]}>
   <main id="main" class="wrap">
     <div class="pd">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -37,9 +42,9 @@ const stats = repoStats(d.repo)
         <h1>{d.name}</h1>
         <T as="p" class="tagline" tr={d.descriptionTr} en={d.description} />
         <div class="links">
-          {d.url && <T as="a" class="chip btn-solid" href={d.url} tr="Siteyi aç ↗" en="Open site ↗" />}
+          {d.url && <T as="a" class="chip btn-solid" href={withUtm(d.url, 'projects', project.id)} tr="Siteyi aç ↗" en="Open site ↗" />}
           {d.repo && (
-            <a class="chip" href={`https://github.com/${d.repo}`}>
+            <a class="chip" href={withUtm(`https://github.com/${d.repo}`, 'projects', project.id)}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"></path></svg>
               {d.repo}
             </a>
@@ -73,14 +78,14 @@ const stats = repoStats(d.repo)
       )}
 
       {stats ? (
-        <RepoStats repo={d.repo!} stats={stats} />
+        <RepoStats repo={d.repo!} stats={stats} slug={project.id} />
       ) : (
         !d.repo && <T as="p" class="empty" style="margin-top:48px" tr="Bu projenin kodu GitHub'da herkese açık değil, bu yüzden kod istatistiği gösterilmiyor." en="This project's code isn't public on GitHub, so there are no code statistics." />
       )}
 
       <nav class="pn" aria-label="More projects">
-        <a class="card-link" href={`/projects/${prev.id}`}><T tr="← Önceki proje" en="← Previous project" /><b>{prev.data.name}</b></a>
-        <a class="card-link next" href={`/projects/${next.id}`}><T tr="Sonraki proje →" en="Next project →" /><b>{next.data.name}</b></a>
+        <a class="card-link" href={`/projects/${prev.id}/`}><T tr="← Önceki proje" en="← Previous project" /><b>{prev.data.name}</b></a>
+        <a class="card-link next" href={`/projects/${next.id}/`}><T tr="Sonraki proje →" en="Next project →" /><b>{next.data.name}</b></a>
       </nav>
     </div>
   </main>

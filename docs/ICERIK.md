@@ -14,7 +14,7 @@ başlatmak düzen sağlar: `2026-11-26-yeni-ozellik.md`. Örnek: `src/content/lo
 ---
 date: 2026-11-26          # YYYY-AA-GG, YYYY-AA veya YYYY
 kind: feature             # launch · feature · sold · close · learn · life · note
-project: fikrin-hayati    # isteğe bağlı — projenin dosya adı
+project: fikrin-hayati    # isteğe bağlı: projenin dosya adı
 tr: 'Kısa Türkçe metin.'
 en: 'Short English text.' # isteğe bağlı; yoksa Türkçesi gösterilir
 link: 'https://…'         # isteğe bağlı
@@ -44,6 +44,16 @@ Bir GitHub reposuna `portfolio` konusunu (topic) eklersen, proje dosyası olmasa
 
 Yazının üst bilgisine `projects: ['fikrin-hayati']` ekle; yazı o projenin sayfasında
 "İlgili yazılar" altında listelenir. `readTime` artık gerekmez, metinden hesaplanır.
+
+## Dış linkler ve UTM
+
+Linkleri sade yaz; UTM parametreleri derleme sırasında eklenir (`src/lib/utm.ts`).
+
+- `utm_source=abdullahsahin.org`, `utm_medium=referral`
+- `utm_campaign`: `projects`, `writing` veya `log`
+- `utm_content`: dosyanın adı (proje, yazı ya da günlük kaydı)
+
+Linke elle yazdığın bir UTM parametresi korunur. Alt alan adları da dış link sayılır.
 
 ## GitHub istatistikleri
 
