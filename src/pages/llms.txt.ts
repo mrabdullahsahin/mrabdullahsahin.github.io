@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'
+import { STATUS } from '../lib/site'
 
 const SITE = 'https://abdullahsahin.org'
 
@@ -13,7 +14,7 @@ export const GET: APIRoute = async () => {
   const projectLines = sortedProjects
     .map(
       (p) =>
-        `- [${p.data.name}](${SITE}/projects/${p.id}): ${p.data.description} ${p.data.statusLabel} (${p.data.years}).`,
+        `- [${p.data.name}](${SITE}/projects/${p.id}): ${p.data.description} ${STATUS[p.data.status].en} (${p.data.years}).`,
     )
     .join('\n')
 

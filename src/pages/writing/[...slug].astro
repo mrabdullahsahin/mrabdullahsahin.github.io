@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content'
 import ArticleLayout from '../../layouts/ArticleLayout.astro'
+import { getProjects, textStats } from '../../lib/site'
 
 export async function getStaticPaths() {
   const posts = await getCollection('writing', ({ data }) => !data.draft)
@@ -30,6 +31,10 @@ export async function getStaticPaths() {
 
 const { post, prevPost, nextPost } = Astro.props
 const { Content } = await render(post)
+const statsTr = textStats(post.body ?? '', 'tr')
+const statsEn = textStats(post.body ?? '', 'en')
+const allProjects = await getProjects()
+const related = allProjects.filter((p) => post.data.projects.some((r) => r.id === p.id)).map((p) => ({ id: p.id, name: p.data.name }))
 ---
 
 <ArticleLayout
@@ -40,7 +45,10 @@ const { Content } = await render(post)
   date={post.data.date}
   category={post.data.category}
   categoryTr={post.data.categoryTr}
-  readTime={post.data.readTime}
+  readTime={post.data.readTime ?? statsEn.readMin}
+  statsTr={statsTr}
+  statsEn={statsEn}
+  related={related}
   slug={post.id}
   prevPost={prevPost}
   nextPost={nextPost}

@@ -1,4 +1,4 @@
-/* minimal — i18n, theme, field reveal */
+/* i18n + theme */
 (function () {
   "use strict";
 
@@ -35,8 +35,6 @@
   function applyTheme(th) {
     document.documentElement.setAttribute("data-theme", th);
     try { localStorage.setItem("as-theme", th); } catch (e) {}
-    const b = document.getElementById("theme-toggle");
-    if (b) b.textContent = th === "dark" ? "☾" : "☀";
     refreshThemeLabel();
   }
 
@@ -55,13 +53,6 @@
     const tt = document.getElementById("theme-toggle");
     if (tt) tt.addEventListener("click", () =>
       applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-
-    /* the formula in the footer reveals the field */
-    const f = document.getElementById("formula");
-    if (f) f.addEventListener("click", () => {
-      document.body.classList.toggle("field-reveal");
-      f.setAttribute("aria-pressed", String(document.body.classList.contains("field-reveal")));
-    });
 
     /* year */
     const y = document.getElementById("year");

@@ -1,0 +1,29 @@
+---
+import { fmtDate, textStats, type Post } from '../lib/site'
+import T from './T.astro'
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props
+---
+
+<ol class="posts">
+  {posts.map((p, i) => {
+    const tr = textStats(p.body ?? '', 'tr')
+    const en = textStats(p.body ?? '', 'en')
+    return (
+      <li>
+        <a class="post" href={`/writing/${p.id}`}>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <span>
+            <T class="t" tr={p.data.titleTr} en={p.data.title} />
+            <T class="x" tr={p.data.descriptionTr} en={p.data.description} />
+            <span class="m">
+              <time datetime={p.data.date}><T tr={fmtDate(p.data.date, 'tr')} en={fmtDate(p.data.date, 'en')} /></time> ·{' '}
+              <T tr={p.data.categoryTr} en={p.data.category} /> · <T tr={`${tr.readMin} dk`} en={`${en.readMin} min`} />
+            </span>
+          </span>
+        </a>
+      </li>
+    )
+  })}
+</ol>
