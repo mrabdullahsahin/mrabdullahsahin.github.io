@@ -83,7 +83,6 @@ html[data-theme="dark"] #theme-toggle .moon { display: block; }
 .chip .n { opacity: .7; }
 .btn-solid { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
 .btn-solid:hover { color: var(--bg); opacity: .9; }
-.sec { padding: 72px 0 88px; border-top: 1px solid var(--ink); }
 .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .sec-head h2, .h2 { font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
 .muted { color: var(--muted); }
@@ -145,6 +144,15 @@ html[data-theme="dark"] #theme-toggle .moon { display: block; }
 .tip-card small { font-size: 12px; color: var(--muted); }
 .strip-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; min-height: 28px; font-size: 14px; color: var(--muted); }
 .linkbtn { border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; }
+
+/* ---------- home: sections as cards ---------- */
+.home { --page: #f0efe9; --card: #ffffff; background: var(--page); }
+html[data-theme="dark"] .home { --page: #0b0b0a; --card: #171715; }
+.home .site-header { background: color-mix(in oklab, var(--page) 92%, transparent); }
+.home .stats { border-bottom: 0; margin-bottom: 24px; }
+.open { padding-top: 56px; padding-bottom: 72px; }
+/* content stays 960px wide, in line with the header and hero; --bg follows the card so dot rings match */
+.card { --bg: var(--card); width: min(100% - 24px, 1088px); margin: 0 auto 16px; padding: clamp(32px, 5vw, 56px) clamp(14px, 5.6vw, 64px); background: var(--card); border: 1px solid var(--line); border-radius: clamp(20px, 3vw, 32px); }
 
 /* ---------- projects ---------- */
 .seg { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 4px; padding: 4px; background: var(--sunk); border-radius: 12px; min-width: min(460px, 100%); }

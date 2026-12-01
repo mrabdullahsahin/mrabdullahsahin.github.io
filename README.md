@@ -27,6 +27,8 @@ Site runs at `http://localhost:4321`.
 
 To stop the development server, press `Ctrl + C` in the terminal.
 
+The same tasks are available through `make`: `make dev` installs dependencies if needed and starts the server. Run `make help` to list every command.
+
 ## Pages
 
 | Path | What it is |
