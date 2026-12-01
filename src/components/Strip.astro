@@ -2,8 +2,8 @@
 import { KINDS, fmtDate, type LogItem } from '../lib/site'
 import T from './T.astro'
 
-interface Props { items: LogItem[] }
-const { items } = Astro.props
+interface Props { items: LogItem[]; class?: string }
+const { items, class: className } = Astro.props
 const now = new Date().getFullYear()
 const years = [...new Set(items.map((i) => i.year))].sort((a, b) => a - b)
 const first = years[0] ?? now
@@ -17,7 +17,7 @@ const marks = years.map((y, i) => {
 })
 ---
 
-<section class="strip-sec rise" style="--d:240ms" aria-labelledby="strip-title" data-strip data-first={first} data-last={last}>
+<section class:list={['strip-sec rise', className]} style="--d:240ms" aria-labelledby="strip-title" data-strip data-first={first} data-last={last}>
   <div class="strip-top">
     <h2 id="strip-title"><T tr="Zaman şeridi" en="Timeline" /> <span class="muted" style="font-weight:400" data-range>· {first} → {last}</span></h2>
     <div role="group" aria-label="Period" style="display:flex;flex-wrap:wrap;gap:6px">

@@ -24,8 +24,10 @@ const shownPosts = Math.min(5, posts.length)
   description="Software engineer building SaaS and side projects: every project, alive or not, with a running log of what happened."
   canonical="/"
   nav="home"
+  bodyClass="home"
 >
-  <main id="main" class="wrap">
+  <main id="main">
+    <div class="wrap">
     <section class="hero">
       {current && (
         <p class="now rise">
@@ -45,14 +47,15 @@ const shownPosts = Math.min(5, posts.length)
       <div><b data-count-to={years}>{years}</b><T tr="yıldır üretiyorum" en="years of building" /></div>
       <div><b data-count-to={posts.length}>{posts.length}</b><T tr="yazı" en="posts" /></div>
     </section>
+    </div>
 
-    <Strip items={log} />
+    <Strip items={log} class="card" />
 
-    <section id="projects" class="rv" style="padding:24px 0 88px" aria-labelledby="projects-title">
+    <section id="projects" class="wrap open rv" aria-labelledby="projects-title">
       <ProjectList projects={projects} />
     </section>
 
-    <section id="log" class="sec" aria-labelledby="log-title">
+    <section id="log" class="card" aria-labelledby="log-title">
       <div class="sec-head">
         <T as="h2" id="log-title" tr="Günlük" en="Log" />
         <T as="a" class="small" href="/log/" tr={`Tüm günlük (${log.length}) →`} en={`Full log (${log.length}) →`} />
@@ -60,7 +63,7 @@ const shownPosts = Math.min(5, posts.length)
       <LogList items={recentLog} filters={false} />
     </section>
 
-    <section id="writing" class="sec rv" aria-labelledby="writing-title">
+    <section id="writing" class="wrap open rv" aria-labelledby="writing-title">
       <div class="sec-head">
         <h2 id="writing-title"><T tr="Yazılar" en="Writing" /> <T class="muted" style="font-size:15px;font-weight:400;letter-spacing:0" tr={`son ${shownPosts}`} en={`latest ${shownPosts}`} /></h2>
         <T as="a" class="small" href="/writing/" tr={`Tüm yazılar (${posts.length}) →`} en={`All writing (${posts.length}) →`} />
