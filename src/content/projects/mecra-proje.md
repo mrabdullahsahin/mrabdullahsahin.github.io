@@ -13,16 +13,14 @@ order: 8
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 Mecra Proje is a corporate website developed to showcase the company's identity, architectural services, interior design solutions, projects, and professional team. Established in 2021 by architects and engineers, the company presents its expertise through a portfolio of residential, villa, and commercial interior design projects. The website provides visitors with an intuitive experience to explore completed projects, discover services, learn about the company, and get in touch with the team.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Mecra Proje, firmanın kurumsal kimliğini, hizmetlerini, projelerini ve ekibini dijital ortamda tanıtmak amacıyla geliştirilmiş bir web sitesidir. Modern ve kullanıcı dostu arayüzü sayesinde ziyaretçilerin sunulan hizmetleri incelemesine, tamamlanan projeleri keşfetmesine ve firma hakkında bilgi edinmesine olanak tanır. Proje; kurumsal tanıtım, hizmet sunumu ve dijital görünürlüğü güçlendirmeyi hedefleyen bir web deneyimi sunar.
 
-</Lang>
+</div>

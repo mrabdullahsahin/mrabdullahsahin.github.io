@@ -10,9 +10,7 @@ descriptionTr: 'Yurt dışına açılan girişimleri desteklemek için oluşturu
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 Projects and products built in Turkey sometimes reach for global audiences. The most popular platform for doing this is Product Hunt, a platform where you can get your project in front of 4 million monthly visitors.
 
@@ -24,9 +22,9 @@ Respectfully,
 
 Abdullah
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Ülkemizde geliştirilen projeler/ürünler zaman zaman yurt dışına açılmaktadırlar. Bu açılımı gerçekleştirmek için popüler bazı siteleri kullanmaktadırlar. Bu sitelerden en popüleri Product Hunt'tır. Bu sitede geliştirmiş olduğunuz projenizi aylık [4 milyon ziyaretçiye](https://www.similarweb.com/website/producthunt.com#overview) ulaştırabilirsiniz.
 
@@ -38,4 +36,4 @@ Saygı ve Sevgilerimle,
 
 Abdullah
 
-</Lang>
+</div>

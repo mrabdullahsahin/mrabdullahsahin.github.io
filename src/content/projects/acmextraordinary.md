@@ -13,20 +13,18 @@ order: 3
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 ACMExtraordinary was a platform offering custom design services for companies and bringing them to market. It connected businesses with design talent, enabling rapid visual identity creation for early-stage startups and growing teams.
 
 The project was eventually sunset as the market focus shifted.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 ACMExtraordinary, şirketlere özel tasarım hizmetleri sunan ve onları pazara taşıyan bir platformdu. İşletmeleri tasarım yetenekleriyle buluşturarak erken aşamadaki startup'lar ve büyüyen ekipler için hızlı görsel kimlik oluşturmayı sağlıyordu.
 
 Pazar odağının değişmesiyle birlikte proje kapatıldı.
 
-</Lang>
+</div>

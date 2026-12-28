@@ -13,16 +13,14 @@ order: 8
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 Bambu is a web project designed to bring carpet cleaning services into the digital world, highlight the brand identity, and help customers easily explore available services. With its modern design, user-focused interface, and accessible structure, the platform aims to effectively showcase Bambu's services and establish strong digital connections with potential customers.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Bambu, halı yıkama hizmetlerini dijital dünyaya taşıyan, marka kimliğini ön plana çıkaran ve müşterilerin hizmetler hakkında kolayca bilgi edinmesini sağlayan bir web projesidir. Modern tasarımı, kullanıcı odaklı arayüzü ve erişilebilir yapısıyla Bambu'nun hizmetlerini etkili bir şekilde tanıtmayı ve potansiyel müşterilerle dijital ortamda güçlü bir iletişim kurmayı amaçlar.
 
-</Lang>
+</div>

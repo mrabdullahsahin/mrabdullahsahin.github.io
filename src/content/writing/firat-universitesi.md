@@ -9,9 +9,7 @@ descriptionTr: 'Fırat Üniversitesi Yazılım Mühendisliğinden mezun bir müh
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 > **Note:** Last updated March 14, 2021
 
@@ -92,9 +90,9 @@ Respectfully,
 
 Abdullah.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 > **Not:** Son Güncelleme: 14 Mart 2021
 
@@ -175,4 +173,4 @@ Saygı ve Sevgilerimle,
 
 Abdullah.
 
-</Lang>
+</div>

@@ -13,16 +13,14 @@ order: 8
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 The Social Responsibility Project was an e-commerce assignment for a university course: a web-based application for displaying and managing products online. The backend was developed using Laravel Lumen, with a RESTful API implemented to handle data communication and system functionality.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Sosyal Sorumluluk Projesi, üniversite dersi için hazırlanan bir e-ticaret ödeviydi: ürünlerin çevrim içi sergilenip yönetildiği web tabanlı bir uygulama. Projenin backend tarafında Laravel Lumen kullanılarak RESTful API geliştirilmiş ve sistemin veri iletişimi ile işlevselliği sağlanmıştır.
 
-</Lang>
+</div>

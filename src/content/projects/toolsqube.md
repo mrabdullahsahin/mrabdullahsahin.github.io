@@ -12,16 +12,14 @@ order: 8
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 ToolsQube is a free and user-friendly online toolkit designed to simplify everyday digital tasks. From image compression, WebP conversion, PDF merging, and QR code generation to JSON formatting and HTML, CSS, and JavaScript utilities, ToolsQube provides practical solutions that save time and improve productivity. With no registration or account required, the platform processes supported tasks directly in your browser, keeping your files private while delivering a simple, fast, and seamless experience.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 ToolsQube, günlük dijital ihtiyaçlarınızı kolayca karşılamak için geliştirilmiş, kullanımı ücretsiz ve kullanıcı dostu bir çevrimiçi araç platformudur. Görsel sıkıştırma, WebP dönüştürme, PDF birleştirme, QR kod oluşturma, JSON biçimlendirme ve HTML, CSS, JavaScript gibi geliştirici araçlarıyla zamandan tasarruf etmenizi sağlar. Hesap oluşturma veya üyelik gerektirmeyen platform, desteklenen işlemleri doğrudan tarayıcınızda gerçekleştirerek dosyalarınızın gizliliğini ön planda tutar.
 
-</Lang>
+</div>

@@ -175,11 +175,10 @@ export const repoStats = (repo?: string) => (repo ? githubData.repos[repo] : und
 
 /* ----------------------------------------------------------- text analysis */
 
-/** Pull the plain text of one language block out of an MDX body. */
-export function plainText(mdx: string, lang: Lang) {
-  const block = mdx.match(new RegExp(`<Lang lang="${lang}">([\\s\\S]*?)</Lang>`))?.[1] ?? mdx
+/** Pull the plain text of one language block out of a Markdown body. */
+export function plainText(md: string, lang: Lang) {
+  const block = md.match(new RegExp(`<div data-lang="${lang}">([\\s\\S]*?)</div>`))?.[1] ?? md
   return block
-    .replace(/^import .*$/gm, '')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
@@ -188,13 +187,13 @@ export function plainText(mdx: string, lang: Lang) {
     .replace(/[*_`~]/g, '')
 }
 
-export function headingsOf(mdx: string, lang: Lang) {
-  const block = mdx.match(new RegExp(`<Lang lang="${lang}">([\\s\\S]*?)</Lang>`))?.[1] ?? mdx
+export function headingsOf(md: string, lang: Lang) {
+  const block = md.match(new RegExp(`<div data-lang="${lang}">([\\s\\S]*?)</div>`))?.[1] ?? md
   return [...block.matchAll(/^(#{2,4})\s+(.+)$/gm)].map((m) => ({ depth: m[1].length, text: m[2].replace(/[*_`]/g, '').trim() }))
 }
 
-export function textStats(mdx: string, lang: Lang) {
-  const text = plainText(mdx, lang)
+export function textStats(md: string, lang: Lang) {
+  const text = plainText(md, lang)
   const lines = text.split('\n')
   const body = lines.filter((l) => !/^#{1,6}\s/.test(l)).join('\n')
   const words = (body.match(/[\p{L}\p{N}][\p{L}\p{N}'’.,₺$%–-]*/gu) || []).map((w) => w.replace(/[.,]+$/, ''))

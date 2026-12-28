@@ -13,16 +13,14 @@ order: 8
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 Seyyah is a modern, fast, and fully static travel guide that makes exploring Turkey easier and more enjoyable. It provides information about cities, historical landmarks, museums, mosques, attractions, and local cuisine, alongside features such as advanced search and filtering, interactive maps, nearby place discovery, personalized trip planning, and visit tracking. With Turkish and English language support, dark mode, responsive design, and offline capabilities, Seyyah offers a seamless travel discovery experience across desktop and mobile devices.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Seyyah, Türkiye'nin farklı şehirlerini keşfetmeyi kolaylaştıran modern, hızlı ve tamamen statik bir seyahat rehberidir. Şehirler, tarihi yapılar, müzeler, camiler, gezilecek yerler ve yöresel lezzetler hakkında bilgi sunarken gelişmiş arama ve filtreleme, interaktif harita, yakındaki yerleri keşfetme, kişisel gezi planı oluşturma ve ziyaret takibi gibi özellikler sağlar. Türkçe ve İngilizce dil desteği, karanlık tema, mobil uyumlu tasarım ve çevrimdışı çalışma desteğiyle seyahat deneyimini daha pratik ve keyifli hale getirir.
 
-</Lang>
+</div>

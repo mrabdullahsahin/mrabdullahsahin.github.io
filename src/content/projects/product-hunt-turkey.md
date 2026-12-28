@@ -13,20 +13,18 @@ order: 5
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 Product Hunt Turkey was an open community built for Turkish makers and startups. The goal was simple: help projects from Turkey get the global visibility they deserve, and support each other along the way.
 
 Through a Telegram channel and a community website, members could announce their Product Hunt launches, gather upvotes and feedback, and share experiences about going international. The community helped dozens of Turkish projects reach wider audiences.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Product Hunt Turkey, Türk maker'ları ve startup'ları için kurulmuş açık bir topluluktu. Amaç sadeydi: Türkiye'den çıkan projelerin hak ettikleri küresel görünürlüğe kavuşmasına yardımcı olmak ve bu süreçte birbirimize destek olmak.
 
 Telegram kanalı ve topluluk sitesi aracılığıyla üyeler Product Hunt lansmanlarını duyurabiliyor, oy ve geri bildirim toplayabiliyor ve yurt dışına açılma deneyimlerini paylaşabiliyordu. Topluluk, onlarca Türk projesinin daha geniş kitlelere ulaşmasına destek oldu.
 
-</Lang>
+</div>

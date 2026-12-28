@@ -10,7 +10,7 @@ const partialDate = z
 
 const writing = defineCollection({
   loader: glob({
-    pattern: '**/*.{md,mdx}',
+    pattern: '**/*.md',
     base: './src/content/writing',
   }),
   schema: z.object({
@@ -31,7 +31,7 @@ const writing = defineCollection({
 
 const projects = defineCollection({
   loader: glob({
-    pattern: '**/*.{md,mdx}',
+    pattern: '**/*.md',
     base: './src/content/projects',
   }),
   schema: z.object({
@@ -78,7 +78,7 @@ const projects = defineCollection({
  */
 const log = defineCollection({
   loader: glob({
-    pattern: '**/[^_]*.{md,mdx}',
+    pattern: '**/[^_]*.md',
     base: './src/content/log',
   }),
   schema: z.object({

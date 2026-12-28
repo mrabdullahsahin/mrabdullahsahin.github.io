@@ -13,16 +13,14 @@ order: 8
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 The Bus Ticket Automation System is a bus ticket sales and reservation project. Its main purpose is to enable bus companies to carry out and manage ticket sales digitally. Through this automation system, passenger trips and seat reservations can be managed, ticket sales processes can be simplified, and operations can be made more organized.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Otobüs Bilet Otomasyonu, otobüs bilet satış ve rezervasyon projesidir. Projenin temel amacı, otobüs firmalarının bilet satış işlemlerini dijital ortamda gerçekleştirmesini ve yönetmesini sağlamaktır. Bu otomasyon sayesinde yolcuların sefer ve koltuk işlemlerinin yönetilmesi, bilet satış süreçlerinin kolaylaştırılması ve işlemlerin daha düzenli hâle getirilmesi hedeflenmektedir
 
-</Lang>
+</div>

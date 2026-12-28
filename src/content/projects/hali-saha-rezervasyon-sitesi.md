@@ -13,16 +13,14 @@ order: 8
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 The Football Field Reservation System is a web-based project developed to manage and organize football field reservations digitally. Its main purpose is to allow users to select a football field and make reservations for available dates and times. Through this system, field availability can be tracked, reservation processes can be simplified, and football field businesses can manage their booking operations more efficiently.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Halı Saha Rezervasyon Sistemi, halı sahaların rezervasyon işlemlerini dijital ortamda gerçekleştirmek ve yönetmek amacıyla geliştirilmiş bir web projesidir. Projenin temel amacı, kullanıcıların halı saha seçimi yaparak uygun gün ve saatler için rezervasyon oluşturabilmesini sağlamaktır. Bu sistem sayesinde saha müsaitlik durumlarının takip edilmesi, rezervasyon işlemlerinin kolaylaştırılması ve halı saha işletmelerinin rezervasyon süreçlerini daha düzenli bir şekilde yönetmesi hedeflenmektedir.
 
-</Lang>
+</div>

@@ -13,16 +13,14 @@ order: 8
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 This project was developed to bring Alfera Metal Technologies' corporate identity into the digital world and effectively showcase its vision, mission, and services. Featuring a modern and responsive design, the website provides a user-friendly experience through dedicated sections for the homepage, about us, services, and contact information. It presents the company's values, engineering approach, and commitment to quality through a professional digital platform.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Alfera Metal Teknolojileri'nin kurumsal kimliğini dijital dünyaya taşıyan bu proje, firmanın vizyonunu, misyonunu ve hizmet anlayışını etkili bir şekilde tanıtmak amacıyla geliştirilmiştir. Modern ve responsive tasarımıyla kullanıcı dostu bir deneyim sunan web sitesi; ana sayfa, hakkımızda, hizmetlerimiz ve iletişim bölümlerinden oluşmaktadır. Firma değerlerini, mühendislik yaklaşımını ve kalite odaklı çalışma prensibini profesyonel bir dijital platform üzerinden ziyaretçilere sunmaktadır.
 
-</Lang>
+</div>

@@ -13,20 +13,18 @@ order: 4
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 Pratik Yapay Zeka was a resource platform focused on making artificial intelligence accessible to Turkish-speaking learners and makers. Rather than theory-heavy content, it emphasized hands-on projects, real tools, and practical workflows.
 
 The platform aimed to lower the barrier to entry for AI experimentation among developers and curious builders. It was eventually archived.
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Pratik Yapay Zeka, yapay zekayı Türkçe konuşan öğrenenler ve maker'lar için erişilebilir kılmaya odaklanan bir kaynak platformuydu. Ağır teorik içerik yerine uygulamalı projeler, gerçek araçlar ve pratik iş akışları ön plana çıkarıldı.
 
 Platform, geliştiriciler ve meraklı yapımcılar arasında yapay zeka deneyiminin önündeki engeli düşürmeyi hedefliyordu. Daha sonra arşivlendi.
 
-</Lang>
+</div>
