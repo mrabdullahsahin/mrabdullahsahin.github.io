@@ -1,2 +1,4 @@
-allowBuilds:
-  esbuild: true
+overrides:
+  # Astro loads svgo only for its opt-in SVG optimizer, which this site does not use.
+  # Leaving it out also drops css-select, css-what and domutils.
+  svgo: '-'

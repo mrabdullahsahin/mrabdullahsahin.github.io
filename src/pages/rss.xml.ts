@@ -1,5 +1,5 @@
-import rss from '@astrojs/rss'
 import type { APIContext } from 'astro'
+import { rss } from '../lib/rss'
 import { getPosts } from '../lib/site'
 
 export async function GET(context: APIContext) {
