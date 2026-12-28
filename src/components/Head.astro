@@ -79,3 +79,16 @@ const jsonLd = jsonLdFor({ path: canonical ?? '/', title, description, image: og
 
 <!-- JSON-LD -->
 {!noindex && <script type="application/ld+json" set:html={jsonLd} />}
+
+<!-- Umami analytics: production build only, and only counts visits on the live domain -->
+{
+  import.meta.env.PROD && (
+    <script
+      is:inline
+      defer
+      src="https://analytics.abdullahsahin.org/script.js"
+      data-website-id="8819f4f6-1001-4350-b975-af3ac92b2d3d"
+      data-domains="abdullahsahin.org"
+    />
+  )
+}
