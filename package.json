@@ -12,19 +12,11 @@
     "icons": "node scripts/icons.mjs",
     "build": "node scripts/github-stats.mjs && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro sync && pnpm --package=@astrojs/check@0.9 --package=typescript@5 dlx astro-check"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "astro": "^7.4.13"
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@astrojs/markdown-remark": "^7.3.10",
-    "@astrojs/mdx": "^8.1.6",
-    "@astrojs/sitemap": "^3.7.6",
-    "rehype-external-links": "^3.0.0",
-    "sharp": "^0.35.6",
-    "typescript": "^5.9.3"
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
   }
 }

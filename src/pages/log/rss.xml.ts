@@ -1,5 +1,5 @@
-import rss from '@astrojs/rss'
 import type { APIContext } from 'astro'
+import { rss } from '../../lib/rss'
 import { KINDS, getLog, sortKey } from '../../lib/site'
 
 export async function GET(context: APIContext) {
@@ -8,7 +8,6 @@ export async function GET(context: APIContext) {
     title: 'Abdullah Şahin | Günlük',
     description: 'Lansmanlar, özellikler, satışlar, kapanışlar ve öğrendiklerim.',
     site: context.site!,
-    trailingSlash: false,
     items: log.map((e) => ({
       title: `${KINDS[e.kind].tr}${e.project ? ` · ${e.project.name}` : ''}`,
       description: e.tr,

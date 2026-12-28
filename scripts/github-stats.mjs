@@ -2,7 +2,7 @@
 /**
  * Build-time GitHub statistics.
  *
- * - Reads `repo: owner/name` from src/content/projects/*.mdx
+ * - Reads `repo: owner/name` from src/content/projects/*.md
  * - Optionally discovers public repos tagged with the `portfolio` topic
  * - Clones each repo (history only, no file contents) into .cache/repos
  * - Computes commit statistics from `git log` and writes src/data/github.json
@@ -68,10 +68,10 @@ async function api(path) {
 function readProjectRepos() {
   const dir = join(ROOT, 'src/content/projects')
   const out = {}
-  for (const f of readdirSync(dir).filter((f) => /\.mdx?$/.test(f))) {
+  for (const f of readdirSync(dir).filter((f) => /\.md$/.test(f))) {
     const fm = readFileSync(join(dir, f), 'utf8').split('---')[1] || ''
     const m = fm.match(/^repo:\s*['"]?([\w.-]+\/[\w.-]+)['"]?\s*$/m)
-    if (m) out[m[1]] = f.replace(/\.mdx?$/, '')
+    if (m) out[m[1]] = f.replace(/\.md$/, '')
   }
   return out
 }

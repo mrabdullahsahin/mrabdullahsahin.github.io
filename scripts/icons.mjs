@@ -18,7 +18,7 @@ const png = (svg, size) => sharp(Buffer.from(svg), { density: 144 }).resize(size
 
 const rounded = tile(112, 0.82)
 await writeFile('public/favicon.svg', rounded)
-for (const size of [16, 32, 192, 512]) await writeFile(`public/favicon-${size}x${size}.png`, await png(rounded, size))
+for (const size of [32, 192, 512]) await writeFile(`public/favicon-${size}x${size}.png`, await png(rounded, size))
 await writeFile('public/apple-touch-icon.png', await png(tile(0, 0.76), 180)) // iOS rounds it itself
 await writeFile('public/icon-maskable-512x512.png', await png(tile(0, 0.62), 512))
 

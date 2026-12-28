@@ -27,7 +27,7 @@ link: 'https://…'         # isteğe bağlı
 
 ## Proje eklemek / güncellemek
 
-`src/content/projects/<ad>.mdx`. Yeni alanlar:
+`src/content/projects/<ad>.md`. Yeni alanlar:
 
 | Alan | Örnek | Ne işe yarar |
 |---|---|---|

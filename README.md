@@ -5,7 +5,7 @@
 ![Astro](https://img.shields.io/badge/Astro-v7-orange?style=flat-square&logo=astro)
 ![TypeScript](https://img.shields.io/badge/TypeScript-v5.0-blue?style=flat-square&logo=typescript)
 
-Personal website built with **Astro** and **MDX**. Bilingual (EN/TR), static, deployed to GitHub Pages.
+Personal website built with **Astro** and Markdown. Bilingual (EN/TR), static, deployed to GitHub Pages.
 
 ## Getting Started
 
@@ -49,7 +49,7 @@ Day-to-day content guide (Turkish), including the log: [`docs/ICERIK.md`](docs/I
 
 ### Writing (`src/content/writing/`)
 
-```mdx
+```md
 ---
 title: 'English Title'
 titleTr: 'Türkçe Başlık'
@@ -62,24 +62,22 @@ descriptionTr: 'Türkçe açıklama.'
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 English content...
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Türkçe içerik...
 
-</Lang>
+</div>
 ```
 
 ### Projects (`src/content/projects/`)
 
-```mdx
+```md
 ---
 name: 'Project Name'
 years: '2023 →'
@@ -92,19 +90,17 @@ order: 1
 draft: false
 ---
 
-import Lang from '../../components/Lang.astro'
-
-<Lang lang="en">
+<div data-lang="en">
 
 English project story...
 
-</Lang>
+</div>
 
-<Lang lang="tr">
+<div data-lang="tr">
 
 Türkçe proje hikayesi...
 
-</Lang>
+</div>
 ```
 
 ## Deployment
@@ -122,4 +118,4 @@ Workflow: `.github/workflows/gh-pages.yml`
 | `pnpm stats` | Refresh GitHub stats only |
 | `pnpm icons` | Regenerate icons from the logo |
 | `pnpm preview` | Preview production build locally |
-| `pnpm check` | Run Astro type checking |
+| `pnpm check` | Type checking; downloads the checker on demand, so it is not a dependency |

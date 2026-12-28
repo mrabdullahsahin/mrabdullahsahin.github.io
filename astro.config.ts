@@ -1,9 +1,7 @@
 import { defineConfig } from 'astro/config'
-import { unified } from '@astrojs/markdown-remark'
-import mdx from '@astrojs/mdx'
-import sitemap from '@astrojs/sitemap'
-import rehypeExternalLinks from 'rehype-external-links'
-import rehypeUtm from './src/lib/rehype-utm'
+import { satteri } from '@astrojs/markdown-satteri'
+import { outboundLinks } from './src/lib/links'
+import { sitemap } from './src/lib/sitemap'
 
 export default defineConfig({
   site: 'https://abdullahsahin.org',
@@ -14,13 +12,7 @@ export default defineConfig({
   // fetch the next page when a link is hovered or focused
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   markdown: {
-    processor: unified({
-      rehypePlugins: [
-        // no 'noreferrer': the target site should see that the visit came from here
-        [rehypeExternalLinks, { target: '_blank', rel: ['noopener'] }],
-        rehypeUtm,
-      ],
-    }),
+    processor: satteri({ hastPlugins: [outboundLinks] }),
   },
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/offline') })],
+  integrations: [sitemap()],
 })
